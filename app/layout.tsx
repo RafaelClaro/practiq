@@ -1,11 +1,53 @@
 import type { Metadata } from "next";
+import { DM_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import ChatBubble from "@/components/ChatBubble";
+
+const BASE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://practiq-gold.vercel.app";
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-dm-sans",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "Practiq · Rafael Claro — Automação para negócios",
+  metadataBase: new URL(BASE_URL),
+  title: "Practiq · Atendimento e agendamento automático no WhatsApp",
   description:
-    "Automatizo WhatsApp, agendamento e atendimento para pequenas empresas e profissionais liberais. Menos processo manual. Mais tempo para o que importa.",
+    "Automação sob medida para negócios com agenda: seu cliente atendido, agendado e confirmado no WhatsApp.",
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
+  openGraph: {
+    title: "Practiq · Atendimento e agendamento automático no WhatsApp",
+    description:
+      "Automação sob medida para negócios com agenda: seu cliente atendido, agendado e confirmado no WhatsApp.",
+    url: BASE_URL,
+    siteName: "Practiq",
+    locale: "pt_BR",
+    type: "website",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Practiq" }],
+  },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "Practiq",
+  description:
+    "Automação sob medida para negócios com agenda: atendimento, agendamento e confirmação pelo WhatsApp.",
+  url: BASE_URL,
+  telephone: "+5511976287171",
+  priceRange: "$$",
+  areaServed: { "@type": "Country", name: "Brazil" },
+  serviceType: ["WhatsApp Automation", "Website Development"],
 };
 
 export default function RootLayout({
@@ -14,19 +56,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="pt-BR">
+    <html
+      lang="pt-BR"
+      className={`${dmSans.variable} ${jetbrainsMono.variable}`}
+    >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap"
-          rel="stylesheet"
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body>
-        {children}
-        <ChatBubble />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
