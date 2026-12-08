@@ -1,292 +1,229 @@
-import { site } from "@/content/site";
+import BarraWhatsApp from "@/components/BarraWhatsApp";
+import Calculadora from "@/components/Calculadora";
+import { site, waLink } from "@/content/site";
 
-const waHref = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-  "Olá, Rafael! Vi o site da Practiq e quero saber mais."
-)}`;
-
-const conversation: { from: "cliente" | "agente"; text: string }[] = [
-  { from: "cliente", text: "Oi, tem horário na quinta?" },
-  { from: "agente",  text: "Tenho 14h ou 16h. Qual prefere?" },
-  { from: "cliente", text: "16h" },
-  { from: "agente",  text: "Agendado para quinta às 16h. Envio um lembrete na véspera." },
-  { from: "cliente", text: "Posso passar para sexta?" },
-  { from: "agente",  text: "Pode. Sexta tenho 10h ou 15h." },
+const conversa = [
+  { de: "cliente", texto: "Oi, tem horário na quinta?" },
+  { de: "agente", texto: "Tenho 14h ou 16h. Qual prefere?" },
+  { de: "cliente", texto: "16h" },
+  { de: "agente", texto: "Agendado para quinta às 16h. Envio um lembrete na véspera." },
+  { de: "cliente", texto: "Posso passar para sexta?" },
+  { de: "agente", texto: "Pode. Sexta tenho 10h ou 15h." },
 ];
 
-function ofertaPreco(price: string | null): string {
-  return price ? `A partir de ${price}` : "Valor sob consulta";
+const cenas = [
+  { hora: "10h12", titulo: "“Tem horário hoje?”", texto: "Você está no meio de um atendimento. Responde 40 minutos depois. A pessoa já marcou em outro lugar." },
+  { hora: "15h00", titulo: "O cliente não apareceu", texto: "Ninguém avisou. A hora estava reservada, você recusou outra pessoa e agora não dá para vender de novo." },
+  { hora: "22h47", titulo: "Você ainda respondendo", texto: "Preço, endereço, horário. As mesmas perguntas, no tempo que era para ser seu." },
+];
+
+const divisao = [
+  { titulo: "O sistema faz", itens: ["Responde o que se repete", "Mostra horários livres e marca", "Lembra na véspera", "Remarca quando o cliente pede"] },
+  { titulo: "Você decide", itens: ["Preços, horários e regras", "O tom das mensagens", "Encaixes e exceções", "Quando entrar na conversa"] },
+];
+
+const passos = [
+  { quando: "1 · Hoje mesmo", titulo: "Conversa de 30 minutos", texto: "Você conta como a agenda funciona hoje, por WhatsApp ou vídeo." },
+  { quando: "2 · Em até 24h", titulo: "Proposta clara", texto: "Escopo, prazo e valor definidos antes de começar." },
+  { quando: "3 · Prazo por serviço", titulo: "Você testa e aprova", texto: "Só entra no ar depois do seu aceite." },
+];
+
+const ofertas = [
+  { id: "lembrete", destaque: false, rotulo: "“Meus clientes faltam”", nome: "Confirmação e lembrete", texto: "Mensagem antes do horário, com opção de confirmar ou remarcar.", mensagem: "Olá, Rafael! Meus clientes faltam. Quero uma proposta de confirmação e lembrete." },
+  { id: "agente", destaque: true, rotulo: "“Não dou conta de responder”", nome: "Agente de atendimento", texto: "Responde, agenda e confirma pelo WhatsApp, integrado à sua agenda.", mensagem: "Olá, Rafael! Não dou conta de responder. Quero uma proposta do agente de atendimento." },
+  { id: "combo", destaque: false, rotulo: "“Não me encontram”", nome: "Site + automação", texto: "Presença online com agendamento e atendimento já conectados.", mensagem: "Olá, Rafael! Quero uma proposta de site + automação." },
+] as const;
+
+const ctaOferta = { lembrete: "oferta_lembrete", agente: "oferta_agente", combo: "oferta_site" };
+
+const duvidas = [
+  { p: "Por que não usar um app de agendamento pronto?", r: "Se um app pronto resolve o seu caso, use o app. A Practiq faz sentido quando seu cliente insiste no WhatsApp ou quando suas regras não cabem no app. Isso fica claro na primeira conversa." },
+  { p: "Meu cliente vai sentir que está falando com um robô?", r: "Ele deve saber que é um atendimento automático. O que dá para cuidar é o tom, as respostas curtas e a saída fácil para falar com você." },
+  { p: "E quando o sistema não souber responder?", r: "Ele não inventa: passa a conversa para você." },
+  { p: "Quanto custa?", r: "Depende do que será automatizado. Você recebe escopo, prazo e valor antes de começar." },
+  { p: "Quanto tempo leva?", r: "O prazo varia por tipo de serviço e vem definido na proposta." },
+  { p: "Posso testar antes?", r: "Sim. A automação só entra no ar depois do seu aceite." },
+  { p: "E depois de entregue?", r: "Suporte e manutenção seguem o plano combinado na proposta." },
+];
+
+function Titulo({ rotulo, id, children }: { rotulo: string; id: string; children: React.ReactNode }) {
+  return (
+    <div className="titulo">
+      <span className="k">{rotulo}</span>
+      <h2 id={id}>{children}</h2>
+    </div>
+  );
 }
 
-const faq = [
-  { q: "Quanto custa?",          a: "Depende do que será automatizado. Você recebe escopo, prazo e valor antes de começar." },
-  { q: "Quanto tempo leva?",     a: "O prazo varia por tipo de serviço e vem definido na proposta." },
-  { q: "Posso testar antes?",    a: "Sim. A automação só entra no ar depois do seu aceite." },
-  { q: "E depois de entregue?",  a: "Suporte e manutenção seguem o plano combinado na proposta." },
-];
+function Cta({ origem, mensagem, className = "btn", children }: { origem: string; mensagem: string; className?: string; children: React.ReactNode }) {
+  return (
+    <a className={className} data-cta={origem} href={waLink(mensagem)} target="_blank" rel="noopener">
+      {children}
+    </a>
+  );
+}
 
 export default function Home() {
   return (
     <>
-      {/* HEADER */}
-      <header className="site-header">
-        <div className="site-header-inner">
-          <a href="#inicio" className="site-logo">Practiq.</a>
-          <nav className="site-nav" aria-label="Navegação principal">
+      <header className="header">
+        <div className="wrap header-inner">
+          <a href="#inicio" className="logo">Practiq<span>.</span></a>
+          <nav className="nav" aria-label="Navegação principal">
             <a href="#como-funciona">Como funciona</a>
             {site.cases.length > 0 && <a href="#casos">Casos</a>}
             <a href="#quem-faz">Quem faz</a>
             <a href="#ofertas">Ofertas</a>
             <a href="#duvidas">Dúvidas</a>
           </nav>
-          <a href={waHref} className="btn-wa" target="_blank" rel="noopener">
-            Falar no WhatsApp
-          </a>
+          <Cta origem="topo" mensagem="Olá, Rafael! Vi o site da Practiq e quero saber mais.">Falar no WhatsApp</Cta>
         </div>
       </header>
 
-      {/* HERO */}
-      <section className="hero" id="inicio" aria-labelledby="hero-h1">
-        <div className="hero-inner">
-          <div className="hero-copy">
-            <span className="hero-label">AUTOMAÇÃO PARA QUEM VIVE DE AGENDA</span>
-            <h1 id="hero-h1">
-              Seu cliente atendido, agendado e confirmado no WhatsApp
-            </h1>
-            <p className="hero-support">
-              Automação sob medida para o seu processo. Você atende, o sistema
-              responde, lembra e remarca.
-            </p>
-            <a href={waHref} className="btn-wa btn-wa--lg" target="_blank" rel="noopener">
-              Ver como funcionaria no meu negócio
-            </a>
-            <p className="hero-note">
-              Conversa de 30 minutos · Proposta em até 24h · Você aprova antes de entrar no ar
-            </p>
-          </div>
-
-          <div className="hero-chat" aria-label="Conversa de exemplo">
-            <span className="chat-example-label">Conversa de exemplo</span>
-            <div className="chat-window" role="list">
-              {conversation.map((msg, i) => (
-                <div
-                  key={i}
-                  role="listitem"
-                  className={`chat-msg chat-msg--${msg.from}`}
-                >
-                  {msg.text}
-                </div>
+      <main>
+        <section className="hero" id="inicio" aria-labelledby="h-hero">
+          <div className="wrap hero-inner">
+            <div className="hero-copy">
+              <span className="k">Para salões, clínicas, estúdios e quem vive de hora marcada</span>
+              <h1 id="h-hero">Mensagem sem resposta vira horário vazio</h1>
+              <p>Enquanto você está com um cliente, outro está tentando marcar. A Practiq faz seu WhatsApp responder, agendar e confirmar, e chama você quando o assunto precisa de gente.</p>
+              <Cta origem="hero" className="btn btn--lg" mensagem="Olá, Rafael! Quero ver como a Practiq funcionaria no meu negócio. Meu ramo é: ">Quero ver isso no meu negócio</Cta>
+              <span className="nota">30 minutos de conversa, sem compromisso · Proposta em até 24h · Nada entra no ar sem seu aceite</span>
+            </div>
+            <div className="chat">
+              <span className="chat-rotulo">Conversa de exemplo</span>
+              {conversa.map((m) => (
+                <div key={m.texto} className={`msg msg--${m.de}`}>{m.texto}</div>
               ))}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* DOR */}
-      <section className="sec sec--alt" aria-labelledby="h-dor">
-        <div className="sec-inner">
-          <span className="sec-label">O problema</span>
-          <h2 id="h-dor">Onde sua agenda perde dinheiro</h2>
-          <div className="dor-list">
-            <div className="dor-item">
-              <h3>Mensagens repetidas</h3>
-              <p>Você para o que está fazendo para responder as mesmas perguntas.</p>
-            </div>
-            <div className="dor-item">
-              <h3>Faltas</h3>
-              <p>O horário fica vazio e ninguém avisou antes.</p>
-            </div>
-            <div className="dor-item">
-              <h3>Cliente que não volta</h3>
-              <p>Sem um retorno programado, o relacionamento esfria.</p>
+        <section className="sec sec--alt" aria-labelledby="h-dia">
+          <div className="wrap sec-inner">
+            <Titulo rotulo="Um dia comum" id="h-dia">Você não perde o cliente por atender mal. Perde porque estava atendendo.</Titulo>
+            <div className="row">
+              {cenas.map((c) => (
+                <div key={c.hora} className="card"><span className="k">{c.hora}</span><h3>{c.titulo}</h3><p>{c.texto}</p></div>
+              ))}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* COMO FUNCIONA */}
-      <section className="sec" id="como-funciona" aria-labelledby="h-como">
-        <div className="sec-inner">
-          <span className="sec-label">Como funciona</span>
-          <h2 id="h-como">Três passos do contato à automação no ar</h2>
-          <div className="steps">
-            <div className="step">
-              <span className="step-tag">HOJE MESMO</span>
-              <h3>Conversa de 30 minutos</h3>
-              <p>Você conta como a agenda funciona hoje, por WhatsApp ou vídeo.</p>
-            </div>
-            <div className="step">
-              <span className="step-tag">EM ATÉ 24H</span>
-              <h3>Proposta clara</h3>
-              <p>Escopo, prazo e valor definidos antes de começar.</p>
-            </div>
-            <div className="step">
-              <span className="step-tag">PRAZO POR SERVIÇO</span>
-              <h3>Você testa e aprova</h3>
-              <p>Só entra no ar depois do seu aceite.</p>
-            </div>
+        <section className="sec" id="custo" aria-labelledby="h-custo">
+          <div className="wrap sec-inner">
+            <Titulo rotulo="Faça a conta" id="h-custo">Quanto isso custa por mês?</Titulo>
+            <Calculadora />
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* CASOS — só se houver */}
-      {site.cases.length > 0 && (
-        <section className="sec sec--alt" id="casos" aria-labelledby="h-casos">
-          <div className="sec-inner">
-            <span className="sec-label">Casos reais</span>
-            <h2 id="h-casos">Resultados documentados</h2>
-            <div className="casos-grid">
-              {site.cases.map((c, i) => (
-                <div key={i} className="caso-card">
-                  <div className="caso-negocio">{c.business}</div>
-                  <div className="caso-row">
-                    <span className="caso-col-label">Antes</span>
-                    <span>{c.before}</span>
-                  </div>
-                  <div className="caso-row">
-                    <span className="caso-col-label">Depois</span>
-                    <span>{c.after}</span>
-                  </div>
-                  <div className="caso-periodo">{c.period}</div>
+        <section className="sec sec--alt" aria-labelledby="h-muda">
+          <div className="wrap sec-inner">
+            <Titulo rotulo="O que muda" id="h-muda">Seu trabalho continua sendo seu. A repetição, não.</Titulo>
+            <div className="row">
+              {divisao.map((d) => (
+                <div key={d.titulo} className="card">
+                  <span className="k">{d.titulo}</span>
+                  <ul>{d.itens.map((i) => <li key={i}>{i}</li>)}</ul>
                 </div>
               ))}
             </div>
           </div>
         </section>
-      )}
 
-      {/* QUEM FAZ */}
-      <section className="sec sec--alt" id="quem-faz" aria-labelledby="h-quem">
-        <div className="sec-inner sec-inner--narrow">
-          <span className="sec-label">Quem faz</span>
-          <div className="quem-wrap">
-            <div className="quem-avatar" aria-hidden="true">RC</div>
-            <div className="quem-copy">
-              <h2 id="h-quem">Rafael Claro</h2>
-              <p>
-                Mais de 10 anos em tecnologia, com foco em produtos digitais e
-                liderança técnica. Você fala direto com quem desenha e entrega a
-                automação.
-              </p>
-              {site.linkedin && (
-                <a
-                  href={site.linkedin}
-                  className="quem-linkedin"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  LinkedIn
-                </a>
-              )}
+        <section className="sec" id="como-funciona" aria-labelledby="h-como">
+          <div className="wrap sec-inner">
+            <Titulo rotulo="Processo" id="h-como">Como funciona</Titulo>
+            <div className="row">
+              {passos.map((p) => (
+                <div key={p.titulo} className="card"><span className="k">{p.quando}</span><h3>{p.titulo}</h3><p>{p.texto}</p></div>
+              ))}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* OFERTAS */}
-      <section className="sec" id="ofertas" aria-labelledby="h-ofertas">
-        <div className="sec-inner">
-          <span className="sec-label">Ofertas</span>
-          <h2 id="h-ofertas">Escolha por onde começar</h2>
-          <div className="ofertas-grid">
-            <div className="oferta-card">
-              <span className="oferta-rotulo">Para reduzir faltas</span>
-              <h3 className="oferta-nome">Confirmação e lembrete</h3>
-              <p className="oferta-desc">
-                Mensagem antes do horário, com opção de confirmar ou remarcar.
-              </p>
-              <div className="oferta-preco">{ofertaPreco(site.offers.lembrete.price)}</div>
-              {site.offers.lembrete.deadline && (
-                <div className="oferta-prazo">
-                  Entrega em {site.offers.lembrete.deadline}
-                </div>
-              )}
-              <a href={waHref} className="btn-oferta" target="_blank" rel="noopener">
-                Pedir proposta
-              </a>
+        {site.cases.length > 0 && (
+          <section className="sec sec--alt" id="casos" aria-labelledby="h-casos">
+            <div className="wrap sec-inner">
+              <Titulo rotulo="Casos reais" id="h-casos">Resultados documentados</Titulo>
+              <div className="row">
+                {site.cases.map((c) => (
+                  <div key={c.business} className="card">
+                    <h3>{c.business}</h3>
+                    <p><strong>Antes:</strong> {c.before}</p>
+                    <p><strong>Depois:</strong> {c.after}</p>
+                    <span className="k">{c.period}</span>
+                  </div>
+                ))}
+              </div>
             </div>
+          </section>
+        )}
 
-            <div className="oferta-card oferta-card--destaque">
-              <span className="oferta-rotulo">Comece por aqui</span>
-              <h3 className="oferta-nome">Agente de atendimento</h3>
-              <p className="oferta-desc">
-                Responde, agenda e confirma pelo WhatsApp, integrado à sua agenda.
-              </p>
-              <div className="oferta-preco">{ofertaPreco(site.offers.agente.price)}</div>
-              {site.offers.agente.deadline && (
-                <div className="oferta-prazo">
-                  Entrega em {site.offers.agente.deadline}
-                </div>
-              )}
-              <a href={waHref} className="btn-oferta" target="_blank" rel="noopener">
-                Pedir proposta
-              </a>
-            </div>
-
-            <div className="oferta-card">
-              <span className="oferta-rotulo">Para quem não tem site</span>
-              <h3 className="oferta-nome">Site + automação</h3>
-              <p className="oferta-desc">
-                Presença online com agendamento e atendimento já conectados.
-              </p>
-              <div className="oferta-preco">{ofertaPreco(site.offers.combo.price)}</div>
-              {site.offers.combo.deadline && (
-                <div className="oferta-prazo">
-                  Entrega em {site.offers.combo.deadline}
-                </div>
-              )}
-              <a href={waHref} className="btn-oferta" target="_blank" rel="noopener">
-                Pedir proposta
-              </a>
+        <section className="sec" id="quem-faz" aria-labelledby="h-quem">
+          <div className="wrap sec-inner">
+            <Titulo rotulo="Quem faz" id="h-quem">Você fala com quem constrói</Titulo>
+            <div className="quem">
+              <div className="avatar" aria-hidden="true">RC</div>
+              <div className="quem-copy">
+                <h3>Rafael Claro</h3>
+                <p>Mais de 10 anos em tecnologia, com foco em produtos digitais e liderança técnica. Antes de automatizar, eu quero entender como sua agenda funciona hoje. Automatizar um processo confuso só faz a confusão andar mais rápido.</p>
+                {site.linkedin && <a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>}
+              </div>
             </div>
           </div>
-          <p className="ofertas-nota">
-            Precisa só de um site, landing page ou sistema sob medida?{" "}
-            <a href={waHref} target="_blank" rel="noopener">
-              Fale comigo.
-            </a>
-          </p>
-        </div>
-      </section>
+        </section>
 
-      {/* DÚVIDAS */}
-      <section className="sec sec--alt" id="duvidas" aria-labelledby="h-duvidas">
-        <div className="sec-inner sec-inner--narrow">
-          <span className="sec-label">Dúvidas comuns</span>
-          <h2 id="h-duvidas">Perguntas frequentes</h2>
-          <div className="faq" role="list">
-            {faq.map((item, i) => (
-              <details key={i} className="faq-item" role="listitem">
-                <summary className="faq-pergunta">{item.q}</summary>
-                <p className="faq-resposta">{item.a}</p>
-              </details>
-            ))}
+        <section className="sec sec--alt" id="ofertas" aria-labelledby="h-ofertas">
+          <div className="wrap sec-inner">
+            <Titulo rotulo="Ofertas" id="h-ofertas">Comece pelo que dói mais</Titulo>
+            <div className="ofertas">
+              {ofertas.map((o) => {
+                const { price, deadline } = site.offers[o.id];
+                return (
+                  <div key={o.id} className={o.destaque ? "card card--destaque" : "card"}>
+                    <span className="k">{o.rotulo}</span>
+                    <h3>{o.nome}</h3>
+                    <p>{o.texto}</p>
+                    {price && <strong>A partir de {price}</strong>}
+                    {deadline && <span className="card-hint">Entrega em {deadline}</span>}
+                    <Cta origem={ctaOferta[o.id]} className={o.destaque ? "btn-oferta btn-oferta--main" : "btn-oferta"} mensagem={o.mensagem}>Pedir proposta</Cta>
+                  </div>
+                );
+              })}
+            </div>
+            <p className="ofertas-nota">
+              Nas três, você recebe escopo, prazo e valor fechado antes de começar. Precisa só de um site, landing page ou sistema sob medida?{" "}
+              <Cta origem="outros" className="link" mensagem="Olá, Rafael! Preciso de um site ou sistema sob medida.">Fale comigo</Cta>.
+            </p>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* FECHAMENTO */}
-      <section className="sec fechamento" aria-labelledby="h-fechamento">
-        <div className="sec-inner sec-inner--narrow fechamento-inner">
-          <h2 id="h-fechamento">Quer ver isso na sua agenda?</h2>
-          <p className="fechamento-sub">
-            Uma conversa direta sobre o que faz sentido automatizar primeiro.
-          </p>
-          <a href={waHref} className="btn-wa btn-wa--lg" target="_blank" rel="noopener">
-            Falar no WhatsApp
-          </a>
-        </div>
-      </section>
+        <section className="sec" id="duvidas" aria-labelledby="h-duvidas">
+          <div className="wrap sec-inner">
+            <Titulo rotulo="Antes de chamar" id="h-duvidas">Dúvidas comuns</Titulo>
+            <div className="faq">
+              {duvidas.map((d) => (
+                <div key={d.p}><h3>{d.p}</h3><p>{d.r}</p></div>
+              ))}
+            </div>
+          </div>
+        </section>
 
-      {/* FOOTER */}
-      <footer className="site-footer">
-        <div className="site-footer-inner">
-          <span className="site-footer-brand">Practiq</span>
-          <span className="site-footer-copy">Tecnologia prática para negócios reais</span>
-          <a href="/privacidade" className="site-footer-link">
-            Política de privacidade
-          </a>
-        </div>
+        <section className="final" aria-labelledby="h-final">
+          <div className="final-inner">
+            <h2 id="h-final">Amanhã alguém vai perguntar se tem horário.</h2>
+            <p>Quem responde, e em quanto tempo? Em 30 minutos a gente descobre o que vale automatizar primeiro.</p>
+            <Cta origem="final" className="btn btn--lg" mensagem="Olá, Rafael! Quero entender o que vale automatizar primeiro no meu negócio.">Falar no WhatsApp</Cta>
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer">
+        Practiq · Tecnologia prática para negócios reais · <a href="/privacidade">Política de privacidade</a>
       </footer>
+
+      <BarraWhatsApp />
     </>
   );
 }

@@ -19,7 +19,7 @@ export default function Privacidade() {
     >
       <Link
         href="/"
-        style={{ fontSize: 14, color: "#A4A8BA", textDecoration: "underline" }}
+        style={{ fontSize: 14, color: "#4B5162", textDecoration: "underline" }}
       >
         ← Voltar
       </Link>
@@ -36,7 +36,7 @@ export default function Privacidade() {
       >
         Política de Privacidade
       </h1>
-      <p style={{ color: "#A4A8BA", marginBottom: 48, fontSize: 14 }}>
+      <p style={{ color: "#4B5162", marginBottom: 48, fontSize: 14 }}>
         Rascunho para revisão — última atualização: a confirmar
       </p>
 
@@ -69,7 +69,7 @@ export default function Privacidade() {
           >
             {s.title}
           </h2>
-          <p style={{ color: "#A4A8BA", lineHeight: 1.75, fontSize: 15 }}>
+          <p style={{ color: "#4B5162", lineHeight: 1.75, fontSize: 15 }}>
             {s.text}
           </p>
         </section>

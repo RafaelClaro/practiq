@@ -10,3 +10,7 @@ export const site = {
   },
   cases: [] as { business: string; before: string; after: string; period: string }[],
 };
+
+export function waLink(mensagem: string): string {
+  return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(mensagem)}`;
+}
