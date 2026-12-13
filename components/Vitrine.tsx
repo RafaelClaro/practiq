@@ -8,13 +8,13 @@ import { site, waLink } from "@/content/site";
 const servicos = [
   { id: "agente", cta: "oferta_agente", slug: "agente-de-atendimento", aba: "Atendimento", dor: "“Não dou conta de responder”", nome: "Agente de atendimento", texto: "Responde, agenda e confirma pelo WhatsApp, integrado à sua agenda.", botao: "Pedir proposta do agente", mensagem: "Olá, Rafael! Não dou conta de responder. Quero uma proposta do agente de atendimento.", fluxo: [["Responde", 1400], ["Marca", 4200], ["Reconhece a exceção", 4200], ["Chama você", 5600]] },
   { id: "lembrete", cta: "oferta_lembrete", slug: "confirmacao-e-lembrete", aba: "Lembrete", dor: "“Meus clientes faltam”", nome: "Confirmação e lembrete", texto: "Mensagem antes do horário, com opção de confirmar ou remarcar.", botao: "Pedir proposta de lembrete", mensagem: "Olá, Rafael! Meus clientes faltam. Quero uma proposta de confirmação e lembrete.", fluxo: [["Lembra", 300], ["Cliente responde", 1500], ["Libera o horário", 3500], ["Avisa você", 5600]] },
-  { id: "combo", cta: "oferta_site", slug: "site-com-automacao", aba: "Site", dor: "“Não me encontram”", nome: "Site + automação", texto: "Um site feito sob medida pro seu negócio, com o Agente Practiq atendendo e agendando por ele.", botao: "Pedir proposta de site", mensagem: "Olá, Rafael! Quero uma proposta de site + automação.", fluxo: [["Seu site", 200], ["Cliente pergunta", 2200], ["Agente responde", 3300], ["Horário marcado", 5400]] },
+  { id: "combo", cta: "oferta_site", slug: "site-com-automacao", aba: "Site", dor: "“Não me encontram”", nome: "Site + automação", texto: "Um site feito sob medida pro seu negócio, com o Agente Practiq atendendo e agendando por ele.", botao: "Pedir proposta de site", mensagem: "Olá, Rafael! Quero uma proposta de site + automação.", fluxo: [["Digita o endereço", 400], ["Escolhe o serviço", 3800], ["Agente conversa", 5300], ["Horário marcado", 7900]] },
 ] as const;
 
 const ramos = {
-  salao: { aba: "Salão", url: "seusalao.com.br", nome: "Seu salão", frase: "Cor e corte no seu tempo", servicos: ["Corte", "Coloração", "Escova"], pergunta: "Tem horário pra coloração no sábado?", resposta: "Tenho sábado às 11h. Quer que eu marque?", marcado: "Na sua agenda: coloração, sáb 11h" },
-  clinica: { aba: "Clínica", url: "suaclinica.com.br", nome: "Sua clínica", frase: "Consultas com hora marcada", servicos: ["Consulta", "Retorno", "Exames"], pergunta: "Vocês atendem quinta à tarde?", resposta: "Atendemos. Posso reservar quinta às 15h?", marcado: "Na sua agenda: consulta, qui 15h" },
-  estudio: { aba: "Estúdio", url: "seuestudio.com.br", nome: "Seu estúdio", frase: "Aulas em turmas pequenas", servicos: ["Pilates", "Funcional", "Alongar"], pergunta: "Posso fazer uma aula experimental?", resposta: "Pode sim. Tem vaga terça às 19h, reservo?", marcado: "Na sua agenda: experimental, ter 19h" },
+  salao: { aba: "Salão", nome: "Seu salão", frase: "Cor e corte no seu tempo", servicos: ["Corte", "Coloração", "Escova"], escolhido: 1, oferta: "Vi que você quer coloração. Tenho sábado às 11h, marco?", marcado: "Agendado: coloração, sábado 11h" },
+  clinica: { aba: "Clínica", nome: "Sua clínica", frase: "Consultas com hora marcada", servicos: ["Consulta", "Retorno", "Exames"], escolhido: 0, oferta: "Quer uma consulta? Tenho quinta às 15h, reservo?", marcado: "Agendado: consulta, quinta 15h" },
+  estudio: { aba: "Estúdio", nome: "Seu estúdio", frase: "Aulas em turmas pequenas", servicos: ["Pilates", "Funcional", "Alongar"], escolhido: 0, oferta: "Curtiu o Pilates? Tem aula experimental terça às 19h, reservo?", marcado: "Agendado: experimental, terça 19h" },
 };
 type Ramo = keyof typeof ramos;
 const ordem = Object.keys(ramos) as Ramo[];
@@ -64,6 +64,7 @@ function CenaLembrete() {
   );
 }
 
+/** Uma visita completa: endereço digitado, site aberto, serviço escolhido e horário marcado pelo agente. */
 function CenaSite({ ramo, escolher }: { ramo: Ramo; escolher: (r: Ramo) => void }) {
   const d = ramos[ramo];
   return (
@@ -75,15 +76,29 @@ function CenaSite({ ramo, escolher }: { ramo: Ramo; escolher: (r: Ramo) => void 
         ))}
       </div>
       <div className="vitrine-site" data-ramo={ramo}>
-        <div className="endereco"><i /><i /><i /><span>{d.url}</span></div>
-        <div className="capa-site some" data-t="200"><b>{d.nome}</b><small>{d.frase}</small></div>
-        <div className="servicos-site some" data-t="700">{d.servicos.map((s) => <span key={s}>{s}</span>)}</div>
-        <div className="agente-site some" data-t="1600">
-          <p className="topo-agente">Agente Practiq</p>
-          <p className="fala dele some" data-t="2200">{d.pergunta}</p>
-          <p className="fala meu some" data-t="3300">{d.resposta}</p>
-          <p className="fala dele some" data-t="4400">Pode marcar!</p>
-          <p className="marcou some" data-t="5400">{d.marcado}</p>
+        <div className="endereco">
+          <i /><i /><i />
+          <span className="url"><b data-t="400">www.seusite.com.br</b></span>
+          <em className="carga" data-t="2100" />
+        </div>
+        <div className="tela">
+          <div className="nova-aba" aria-hidden="true">
+            <p>Digite um endereço</p>
+          </div>
+          <div className="site-aberto" data-t="2700">
+            <div className="capa-site"><b>{d.nome}</b><small>{d.frase}</small></div>
+            <div className="servicos-site">
+              {d.servicos.map((s, i) =>
+                i === d.escolhido ? <span key={`${ramo}-${s}`} className="toque" data-t="3800">{s}</span> : <span key={`${ramo}-${s}`}>{s}</span>
+              )}
+            </div>
+            <div className="agente-site some" data-t="4800">
+              <p className="topo-agente">Agente Practiq</p>
+              <p className="fala meu some" data-t="5300">{d.oferta}</p>
+              <p className="fala dele some" data-t="6900">Pode marcar!</p>
+              <p className="marcou some" data-t="7900">{d.marcado}</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -117,7 +132,7 @@ export default function Vitrine() {
       : window.setInterval(() => {
           if (ramoManual.current) tocar(cartao);
           else setRamo((r) => ordem[(ordem.indexOf(r) + 1) % ordem.length]);
-        }, 7800);
+        }, 11500);
     return () => {
       parar();
       clearInterval(giro);
