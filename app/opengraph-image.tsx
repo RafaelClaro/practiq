@@ -16,7 +16,7 @@ async function dmSans(peso: number, texto: string) {
 
 export default async function Image() {
   const slogan = ["Tecnologia prática", "para negócios reais"];
-  const [bold, medium] = await Promise.all([dmSans(700, "Practiq."), dmSans(500, slogan.join(" "))]);
+  const [bold, medium] = await Promise.all([dmSans(700, "Practıq."), dmSans(500, slogan.join(" "))]);
 
   // Tudo centralizado: a miniatura quadrada do WhatsApp corta as laterais.
   return new ImageResponse(
@@ -33,8 +33,13 @@ export default async function Image() {
           fontFamily: "DM Sans",
         }}
       >
-        <div style={{ display: "flex", fontSize: 148, fontWeight: 700, letterSpacing: -6, color: "#14171C" }}>
-          Practiq<span style={{ color: "#4B5162" }}>.</span>
+        <div style={{ display: "flex", fontSize: 148, lineHeight: 1.2, fontWeight: 700, letterSpacing: -6, color: "#14171C" }}>
+          Pract
+          <div style={{ display: "flex", position: "relative" }}>
+            ı
+            <div style={{ position: "absolute", left: "50%", top: 30, width: 26, height: 26, marginLeft: -13, borderRadius: 13, background: "#00C268" }} />
+          </div>
+          q<span style={{ color: "#4B5162" }}>.</span>
         </div>
         <div style={{ width: 88, height: 8, borderRadius: 4, background: "#0B6E56", margin: "20px 0 36px" }} />
         {slogan.map((linha) => (
