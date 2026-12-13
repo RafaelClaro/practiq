@@ -2,7 +2,7 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://practiq-gold.vercel.app",
   whatsapp: "5511976287171",
   linkedin: null as string | null,
-  photo: null as string | null,
+  photo: "/rafael-claro.jpg" as string | null,
   offers: {
     lembrete: { price: null as string | null, deadline: null as string | null },
     agente:   { price: null as string | null, deadline: null as string | null },

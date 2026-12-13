@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import IconeWhatsApp from "@/components/IconeWhatsApp";
 import { waLink } from "@/content/site";
 
 declare global {
@@ -21,7 +22,7 @@ export default function BarraWhatsApp() {
       setOculto(visiveis.size > 0);
     });
     document
-      .querySelectorAll('[data-cta="hero"],[data-cta="calculadora"],[data-cta^="oferta"],[data-cta="final"]')
+      .querySelectorAll('[data-cta="hero"],[data-cta="calculadora"],[data-cta^="oferta"],[data-cta="processo"],[data-cta="final"]')
       .forEach((el) => io.observe(el));
 
     const registrar = (e: MouseEvent) => {
@@ -41,13 +42,14 @@ export default function BarraWhatsApp() {
 
   return (
     <a
-      className="barra btn"
+      className="barra btn btn--green"
       hidden={oculto}
       data-cta="barra_celular"
       target="_blank"
       rel="noopener"
       href={waLink("Olá, Rafael! Vi o site da Practiq e quero conversar.")}
     >
+      <IconeWhatsApp />
       Falar no WhatsApp
     </a>
   );
