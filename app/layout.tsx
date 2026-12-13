@@ -27,7 +27,6 @@ export const metadata: Metadata = {
     siteName: "Practiq",
     locale: "pt_BR",
     type: "website",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Practiq" }],
   },
 };
 
