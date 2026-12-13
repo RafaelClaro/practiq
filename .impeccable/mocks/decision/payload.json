@@ -1,0 +1,116 @@
+{
+  "title": "Escolha o mundo visual",
+  "question": "O dado atribuiu Cordel de Automação. Mantenha, escolha um alternativo ou veja os challengers.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "Cordel de Automação",
+      "kicker": "O DADO",
+      "lineage": "Folhetos de cordel nordestinos — xilogravura e tipografia de feira",
+      "thesis": "A presença digital de Rafael impressa como folheto de cordel: amarelo açafrão, tinta preta e vermelho de registro. Cada serviço é um verso; a automação é a história do herói moderno.",
+      "palette": ["#F2C018", "#0F0D0A", "#C41E1E", "#F9E87A"],
+      "materials": ["xilogravura", "impressão tipográfica", "papel jornal"],
+      "viewport": "Fundo açafrão, marca xilográfica no lado direito, Bebas Neue em 112px à esquerda, barra de nav preta no topo.",
+      "risk": "Pode soar regional demais se a execução não for cuidadosa com a hierarquia.",
+      "raised": [
+        { "from": "Cloud Quarry", "raise": "Escala monumental no titular — Bebas Neue acima de 100px como bloco de texto impresso." },
+        { "from": "Iridescent Cloud", "raise": "Espaço em branco deliberado ao redor da marca central." },
+        { "from": "Wuxia Hoarding", "raise": "Abertura com momento de tensão dramático — o problema do visitante em primeiro plano." },
+        { "from": "Constructivist Train", "raise": "Propulsão direcional no layout — o olho é conduzido da esquerda para o CTA." },
+        { "from": "Risograph System", "raise": "Textura de impressão em CSS (grain filter) como expressão material da web." },
+        { "from": "Night Flight", "raise": "Ritual estruturado de evidência — cada stat em posição fixa, não em grid de cards." }
+      ],
+      "comp": ".impeccable/mocks/decision/assigned.html"
+    },
+    {
+      "id": "model-pick",
+      "label": "Identidade Corporativa Brasileira",
+      "kicker": "ESCOLHA DO MODELO",
+      "lineage": "Manuais de identidade institucional brasileiros 1970–80 (Petrobras, Telebrás, Banco do Brasil)",
+      "thesis": "Practiq como marca de confiança institucional — azul cobalto profundo, vermelho cardinal, grid suíço rigoroso. A confiança é construída por sistema, não por calor humano.",
+      "palette": ["#0D2E6B", "#FFFFFF", "#D4001A", "#0A245C"],
+      "materials": ["grid modular", "impressão offset", "manual de identidade"],
+      "viewport": "Fundo azul cobalto, monograma P geométrico no lado direito, headline condensada sem serif à esquerda, faixa de evidências no rodapé.",
+      "risk": "É a direção onde a maioria dos runs para esta categoria chega — confiável e eficaz, mas familiar.",
+      "comp": ".impeccable/mocks/decision/model-pick.html"
+    },
+    {
+      "id": "challenger-wuxia",
+      "label": "Wuxia Hoarding",
+      "kicker": "CHALLENGER",
+      "verdict": "competitive",
+      "lineage": "Cartazes de filmes Wuxia hong-kongueses — hierarquia vertical, tensão dramática",
+      "thesis": "A página como cartaz de cinema de ação — o problema do cliente em escala máxima, a solução como resolução dramática.",
+      "palette": ["#1A0A05", "#D4380D", "#F5A623", "#FFFBE6"],
+      "materials": ["composição vertical", "tensão dramática", "hierarquia de cartaz"],
+      "viewport": "Fundo quase-preto, titular vertical em escala máxima, acento laranja-fogo.",
+      "risk": "Pode polarizar: muito dramático para donos de clínica ou salão.",
+      "raises": ["abertura com momento dramático"]
+    },
+    {
+      "id": "challenger-constructivist",
+      "label": "Constructivist Train",
+      "kicker": "CHALLENGER",
+      "verdict": "competitive",
+      "lineage": "Construtivismo russo — diagonal, propulsão, vermelho e preto",
+      "thesis": "Cada serviço como engrenagem de uma máquina em movimento — automação como força industrial.",
+      "palette": ["#F5F2ED", "#1A1A1A", "#D4001A", "#F0C040"],
+      "materials": ["diagonal construtivista", "tipografia de manifesto", "grid em movimento"],
+      "viewport": "Fundo claro, elementos em diagonal, titular em tipo condensado pesado, vermelho como sinal de direção.",
+      "risk": "Grid diagonal é difícil de executar sem quebrar acessibilidade mobile.",
+      "raises": ["propulsão direcional no layout"]
+    },
+    {
+      "id": "challenger-risograph",
+      "label": "Risograph System",
+      "kicker": "CHALLENGER",
+      "verdict": "competitive",
+      "lineage": "Impressão Risograph — registro imperfeito, cores chapadas, textura de tela",
+      "thesis": "Practiq como produção artesanal digital — cada página com textura de impressão, cores que nunca registram perfeitamente.",
+      "palette": ["#F5F0E8", "#1A2332", "#E8572A", "#3CB4AC"],
+      "materials": ["grain filter CSS", "cores chapadas", "registro off"],
+      "viewport": "Fundo areia texturizado, sobreposição de duas cores com grain, tipo bold sem serif.",
+      "risk": "Textura artesanal pode soar pouco confiável para PME que quer profissionalismo.",
+      "raises": ["textura de impressão como expressão material"]
+    },
+    {
+      "id": "declined-cloud-quarry",
+      "label": "Cloud Quarry",
+      "kicker": "DECLINADO",
+      "verdict": "declined",
+      "lineage": "Arquitetura de pedreira / espaço cloud — mineral, escala monumental",
+      "thesis": "O serviço como pedreira digital — escala, solidez, permanência.",
+      "palette": ["#F4F2EE", "#2A2A2A", "#8B7355", "#C8C4BC"],
+      "materials": ["granito", "escala monumental", "texto flutuante em espaço vazio"],
+      "viewport": "Fundo pedra clara, espaço em branco monumental, titular em tipo display serifado light.",
+      "risk": "Baixo nas duas dimensões: audiência não reconhece, oferta não é clara.",
+      "raises": ["escala monumental no titular"]
+    },
+    {
+      "id": "declined-iridescent",
+      "label": "Iridescent Cloud",
+      "kicker": "DECLINADO",
+      "verdict": "declined",
+      "lineage": "Gradiente iridescente — tech, fluido, cloud-native",
+      "thesis": "Automação como fenômeno natural — gradientes que mudam, fluidez digital.",
+      "palette": ["#0D0D1A", "#7B2FFF", "#00F5FF", "#FF6B9D"],
+      "materials": ["gradiente de mesh", "vidro fosco", "luz especular"],
+      "viewport": "Fundo escuro, gradiente iridescente como hero, elementos de vidro.",
+      "risk": "Pareça IA/SaaS genérico — exatamente o que queremos evitar.",
+      "raises": ["espaço em branco deliberado"]
+    },
+    {
+      "id": "declined-night-flight",
+      "label": "Night Flight Six-Pack",
+      "kicker": "DECLINADO",
+      "verdict": "declined",
+      "lineage": "Dashboard de voo noturno — grids de dados, instrumentos, precision",
+      "thesis": "Practiq como painel de controle de automação — cada métrica como instrumento de cockpit.",
+      "palette": ["#0A0F1A", "#00D4AA", "#FFB800", "#FFFFFF"],
+      "materials": ["display de instrumentos", "grid de dados", "tipo monospace"],
+      "viewport": "Fundo noite profunda, grid de cards com dados, acento teal.",
+      "risk": "Identidade de audiência fraca — donos de PME não se reconhecem em painel de cockpit.",
+      "raises": ["ritual estruturado de evidência"]
+    }
+  ]
+}

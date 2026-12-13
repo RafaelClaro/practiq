@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  width: 1440px;
+  height: 900px;
+  background: #0D2E6B;
+  font-family: 'Inter', sans-serif;
+  overflow: hidden;
+  color: #FFFFFF;
+}
+
+/* Nav simples e institucional */
+nav {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 80px;
+  border-bottom: 1px solid rgba(255,255,255,.14);
+}
+
+.nav-logo {
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  color: #FFFFFF;
+}
+
+.nav-links {
+  display: flex;
+  gap: 40px;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255,255,255,.5);
+}
+
+.nav-cta {
+  background: #D4001A;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 10px 24px;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+
+/* Hero de grid 4 colunas — ritmo de manual de identidade */
+.hero {
+  display: grid;
+  grid-template-columns: 80px 1fr 460px 80px;
+  height: 828px;
+  align-items: center;
+}
+
+.hero-copy {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-right: 72px;
+}
+
+h1 {
+  font-size: 70px;
+  font-weight: 900;
+  line-height: .95;
+  letter-spacing: -3px;
+  color: #FFFFFF;
+}
+
+h1 em {
+  font-style: normal;
+  color: #D4001A;
+}
+
+.hero-sub {
+  font-size: 18px;
+  line-height: 1.7;
+  color: rgba(255,255,255,.6);
+  max-width: 460px;
+}
+
+.divider {
+  width: 48px;
+  height: 3px;
+  background: rgba(255,255,255,.2);
+}
+
+.ctas {
+  display: flex;
+  gap: 12px;
+}
+
+.cta-main {
+  background: #D4001A;
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 16px 32px;
+}
+
+.cta-sec {
+  background: transparent;
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 16px 32px;
+  border: 2px solid rgba(255,255,255,.3);
+}
+
+/* Marca geométrica corporativa */
+.hero-mark {
+  grid-column: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Faixa de evidência na base — institutional strip */
+.evidence-strip {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 72px;
+  background: rgba(255,255,255,.05);
+  border-top: 1px solid rgba(255,255,255,.1);
+  display: flex;
+  align-items: center;
+  padding: 0 80px;
+  gap: 64px;
+}
+
+.ev-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ev-num {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  color: #FFFFFF;
+  font-variant-numeric: tabular-nums;
+}
+
+.ev-label {
+  font-size: 12px;
+  color: rgba(255,255,255,.45);
+  font-weight: 500;
+  letter-spacing: .3px;
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Practiq.</div>
+  <div class="nav-links">
+    <span>O problema</span>
+    <span>Serviços</span>
+    <span>Como funciona</span>
+  </div>
+  <div class="nav-cta">Começar agora</div>
+</nav>
+
+<div class="hero">
+  <div class="hero-copy">
+    <h1>Presença digital<br>e automação<br><em>que funcionam.</em></h1>
+    <div class="divider"></div>
+    <p class="hero-sub">Construo o site que ainda falta e automatizo o que trava seu processo. Tudo sob medida, sem enrolação.</p>
+    <div class="ctas">
+      <div class="cta-main">Quero automatizar</div>
+      <div class="cta-sec">Quero um site</div>
+    </div>
+  </div>
+
+  <!-- Marca geométrica — identidade corporativa brasileira anos 70 -->
+  <div class="hero-mark">
+    <svg width="420" height="420" viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg">
+      <!-- Fundo suave -->
+      <circle cx="210" cy="210" r="200" fill="rgba(255,255,255,.04)"/>
+
+      <!-- Grade de alinhamento - finas -->
+      <line x1="10" y1="210" x2="410" y2="210" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+      <line x1="210" y1="10" x2="210" y2="410" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+
+      <!-- Quadrado externo rotacionado -->
+      <rect x="80" y="80" width="260" height="260" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="1" transform="rotate(45 210 210)"/>
+
+      <!-- Quadrado interno rotacionado -->
+      <rect x="130" y="130" width="160" height="160" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="1" transform="rotate(45 210 210)"/>
+
+      <!-- Monograma P — inspirado nos manuais de identidade Petrobras/Telebrás -->
+      <rect x="170" y="140" width="22" height="140" fill="#FFFFFF"/>
+      <rect x="170" y="140" width="72" height="22" fill="#FFFFFF"/>
+      <rect x="170" y="193" width="72" height="22" fill="#FFFFFF"/>
+      <path d="M242 140 A36 36 0 0 1 242 215" fill="none" stroke="#FFFFFF" stroke-width="22"/>
+
+      <!-- Anel externo vermelho -->
+      <circle cx="210" cy="210" r="188" fill="none" stroke="#D4001A" stroke-width="2.5"/>
+
+      <!-- Marcadores nos 4 pontos cardeais -->
+      <rect x="205" y="14" width="10" height="20" fill="#D4001A"/>
+      <rect x="205" y="386" width="10" height="20" fill="#D4001A"/>
+      <rect x="14" y="205" width="20" height="10" fill="#D4001A"/>
+      <rect x="386" y="205" width="20" height="10" fill="#D4001A"/>
+    </svg>
+  </div>
+</div>
+
+<!-- Faixa de evidência -->
+<div class="evidence-strip">
+  <div class="ev-item">
+    <div class="ev-num">−70%</div>
+    <div class="ev-label">de faltas com confirmação automática</div>
+  </div>
+  <div class="ev-item">
+    <div class="ev-num">3h/dia</div>
+    <div class="ev-label">economizadas na operação</div>
+  </div>
+  <div class="ev-item">
+    <div class="ev-num">24h</div>
+    <div class="ev-label">o agente atende sem parar</div>
+  </div>
+  <div class="ev-item">
+    <div class="ev-num">7 dias</div>
+    <div class="ev-label">até o projeto no ar</div>
+  </div>
+</div>
+
+</body>
+</html>

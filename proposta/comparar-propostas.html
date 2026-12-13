@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practiq: comparar propostas</title>
+<style>
+body { margin: 0; height: 100vh; display: flex; flex-direction: column; font-family: system-ui, sans-serif; background: #DCE0DA; }
+nav { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px; background: #fff; }
+button { font: inherit; padding: 10px 16px; border-radius: 999px; border: 1px solid #8A9088; background: #fff; cursor: pointer; }
+button[aria-pressed="true"] { background: #14171C; color: #fff; border-color: #14171C; }
+iframe { flex: 1; border: 0; width: 100%; }
+</style></head><body>
+<nav>
+<button data-v="proposta-1-vitrine" aria-pressed="true">1: vitrine animada</button>
+<button data-v="proposta-2-um-dia" aria-pressed="false">2: um dia, do claro ao escuro</button>
+<button data-v="proposta-3-experimente" aria-pressed="false">3: experimente</button>
+</nav>
+<iframe id="tela" src="proposta-1-vitrine.html" title="Prévia da proposta escolhida"></iframe>
+<script>
+document.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+  document.getElementById('tela').src = b.dataset.v + '.html';
+}));
+</script></body></html>
