@@ -1,7 +1,7 @@
 import Image from "next/image";
+import TresCaminhos from "@/components/TresCaminhos";
 import BarraWhatsApp from "@/components/BarraWhatsApp";
 import Calculadora from "@/components/Calculadora";
-import ConversaViva from "@/components/ConversaViva";
 import IconeWhatsApp from "@/components/IconeWhatsApp";
 import Jornada from "@/components/Jornada";
 import Logo from "@/components/Logo";
@@ -16,17 +16,19 @@ const cenas = [
 ];
 
 const divisao = [
-  { titulo: "O sistema faz", itens: ["Responde o que se repete", "Mostra horários livres e marca", "Lembra na véspera", "Remarca quando o cliente pede"] },
-  { titulo: "Você decide", itens: ["Preços, horários e regras", "O tom das mensagens", "Encaixes e exceções", "Quando entrar na conversa"] },
+  { titulo: "A tecnologia faz", itens: ["Recebe agendamento a qualquer hora", "Mostra só os horários livres", "Apresenta o seu negócio", "Responde o que se repete, com o agente"] },
+  { titulo: "Você decide", itens: ["Serviços, preços e horários", "Como seu negócio aparece", "Bloqueios, encaixes e exceções", "O tom das mensagens"] },
 ];
 
 const duvidas = [
-  { p: "Por que não usar um app de agendamento pronto?", r: "Se um app pronto resolve o seu caso, use o app. A Practiq faz sentido quando seu cliente insiste no WhatsApp ou quando suas regras não cabem no app. Isso fica claro na primeira conversa." },
+  { p: "Preciso de WhatsApp ou IA para usar a agenda?", r: "Não. É um link que você coloca no Instagram ou envia para o cliente, e ele escolhe serviço, dia e horário." },
+  { p: "Posso começar só pela agenda?", r: "Pode. O site e o agente de IA podem vir depois, se fizerem sentido." },
+  { p: "O site precisa ter agente de IA?", r: "Não. O site é completo sem ele; o agente é um opcional." },
   { p: "Meu cliente vai sentir que está falando com um robô?", r: "Ele deve saber que é um atendimento automático. O que dá para cuidar é o tom, as respostas curtas e a saída fácil para falar com você." },
   { p: "E quando o sistema não souber responder?", r: "Ele não inventa: passa a conversa para você." },
-  { p: "Quanto custa?", r: "Depende do que será automatizado. Você recebe escopo, prazo e valor antes de começar." },
+  { p: "Quanto custa?", r: "Depende do serviço. Você recebe escopo, prazo e valor antes de começar." },
   { p: "Quanto tempo leva?", r: "O prazo varia por tipo de serviço e vem definido na proposta." },
-  { p: "Posso testar antes?", r: "Sim. A automação só entra no ar depois do seu aceite." },
+  { p: "Posso testar antes?", r: "A agenda você testa agora, pelo link de demonstração. Site e agente só entram no ar depois do seu aceite." },
   { p: "E depois de entregue?", r: "Suporte e manutenção seguem o plano combinado na proposta." },
 ];
 
@@ -67,10 +69,10 @@ export default function Home() {
           <div className="wrap">
             <div>
               <p className="publico">Para salões, clínicas, estúdios e quem vive de hora marcada</p>
-              <h1 id="h-hero">Mensagem sem resposta vira horário vazio</h1>
-              <p className="lead">Enquanto você está com um cliente, outro está tentando marcar. A Practiq faz seu WhatsApp responder, agendar e confirmar, e chama você quando o assunto precisa de gente.</p>
+              <h1 id="h-hero">Comece simples. Cresça quando quiser.</h1>
+              <p className="lead">Um link para o cliente marcar, um site completo ou um agente de IA no WhatsApp. A Practiq monta o que o seu negócio precisa agora.</p>
               <div className="acoes">
-                <Cta origem="hero" mensagem="Olá, Rafael! Quero ver como a Practiq funcionaria no meu negócio. Meu ramo é: ">Quero ver isso no meu negócio</Cta>
+                <Cta origem="hero" mensagem="Olá, Rafael! Quero saber por onde começar. Meu ramo é: ">Quero saber por onde começar</Cta>
               </div>
               <ul className="garantias">
                 <li>30 minutos de conversa, sem compromisso</li>
@@ -79,7 +81,7 @@ export default function Home() {
               </ul>
             </div>
 
-            <ConversaViva />
+            <TresCaminhos />
           </div>
         </section>
 
@@ -88,8 +90,8 @@ export default function Home() {
             <div className="head"><h2 id="h-serv">Comece pelo que dói mais</h2></div>
             <Vitrine />
             <p className="nota-servicos">
-              Nas três, você recebe escopo, prazo e valor fechado antes de começar. Precisa só de um site, landing page ou sistema sob medida?{" "}
-              <Cta origem="outros" className="" icone={false} mensagem="Olá, Rafael! Preciso de um site ou sistema sob medida.">Fale comigo</Cta>.
+              Não sabe por onde começar?{" "}
+              <Cta origem="outros" className="" icone={false} mensagem="Olá, Rafael! Não sei por onde começar. Hoje meus clientes marcam assim: ">Me conta como seus clientes marcam hoje</Cta>.
             </p>
           </div>
         </section>
@@ -132,7 +134,7 @@ export default function Home() {
 
         <section className="sec processo noite" id="como-funciona" aria-labelledby="h-como">
           <div className="wrap">
-            <div className="head"><h2 id="h-como">Como funciona</h2></div>
+            <div className="head"><h2 id="h-como">Como funciona</h2><p>A agenda tem o caminho mais curto: você manda serviços e horários e recebe o seu link. Site e agente de IA seguem três passos.</p></div>
             <Jornada>
               <Cta origem="processo" mensagem="Olá, Rafael! Quero agendar a conversa de 30 minutos.">Agendar conversa de 30 minutos</Cta>
             </Jornada>

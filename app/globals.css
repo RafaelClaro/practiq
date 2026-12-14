@@ -240,7 +240,7 @@ details p { padding-bottom: 24px; color: var(--ink-2); max-width: 600px; }
 .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #4FD1A5; animation: pulso 1.6s infinite; }
 @keyframes pulso { 50% { opacity: .25; } }
 
-.vitrine { overflow: hidden; }
+.vitrine { overflow: clip; }
 .controles { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
 .abas, .setas { display: flex; flex-wrap: wrap; gap: 8px; }
 .controles button { font: inherit; font-size: 15px; min-height: 44px; min-width: 44px; padding: 6px 18px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--white); color: var(--ink); cursor: pointer; }
@@ -373,8 +373,9 @@ details p { padding-bottom: 24px; color: var(--ink-2); max-width: 600px; }
 .ramos button { font: inherit; font-size: 13px; min-height: 32px; padding: 3px 14px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--ink-2); cursor: pointer; }
 .ramos button[aria-pressed="true"] { background: #F4F5F2; border-color: #F4F5F2; color: #14171C; }
 .vitrine-site { --marca: #7A3B5E; --suave: #F6EAF0; flex: 1; min-height: 0; background: #FAFAF7; color: #14171C; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
-.vitrine-site[data-ramo="clinica"] { --marca: #1F5C99; --suave: #E8F0F8; }
-.vitrine-site[data-ramo="estudio"] { --marca: #9A4416; --suave: #F8EDE4; }
+.vitrine-site[data-ramo="empresa"] { --marca: #1F5C99; --suave: #E8F0F8; }
+.vitrine-site[data-ramo="restaurante"] { --marca: #9A4416; --suave: #F8EDE4; }
+.vitrine-site[data-ramo="portfolio"] { --marca: #23262E; --suave: #E4E6E1; }
 .capa-site { background: var(--marca); color: #fff; padding: 12px 14px; line-height: 1.3; }
 .capa-site b { display: block; font-size: 19px; letter-spacing: -.02em; }
 .capa-site small { font-size: 12.5px; opacity: .9; }
@@ -450,3 +451,141 @@ details p { padding-bottom: 24px; color: var(--ink-2); max-width: 600px; }
 }
 @keyframes aparece { from { opacity: 0; } }
 @keyframes piscar { 50% { opacity: .3; } }
+
+/* topo: o celular do cliente */
+.telefone-topo { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.telefone-topo button { font: inherit; font-size: 12px; background: none; border: 0; color: var(--ink-2); text-decoration: underline; cursor: pointer; min-height: 32px; }
+.tela-agenda { height: 280px; display: flex; flex-direction: column; justify-content: center; gap: 8px; animation: chega .35s both; }
+.tela-agenda p { font-size: 13px; color: var(--ink-2); font-weight: 600; }
+.tela-agenda.bio { align-items: center; text-align: center; gap: 6px; }
+.tela-agenda.bio i { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--mist); font-style: normal; font-weight: 700; margin-bottom: 4px; }
+.tela-agenda.bio i.certo { background: var(--green); color: #fff; font-size: 28px; }
+.tela-agenda.bio span, .tela-agenda.bio small { color: var(--ink-2); font-size: 14px; }
+.tela-agenda button { font: inherit; cursor: pointer; }
+.link-bio { margin-block: 8px; min-height: 44px; padding: 8px 20px; border-radius: 999px; border: 0; background: var(--green); color: #fff; font-weight: 600; }
+.opcao { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: none; color: var(--ink); text-align: left; font-size: 14px; }
+.opcao:hover { border-color: #4FD1A5; }
+.opcao span { color: var(--ink-2); font-size: 13px; white-space: nowrap; }
+.linha-horas { display: grid; grid-template-columns: 56px 1fr 1fr; align-items: center; gap: 8px; font-size: 14px; }
+.linha-horas .opcao { justify-content: center; }
+.testar { align-self: center; font-size: 13px; font-weight: 600; color: #9FE0C6; text-decoration: underline; text-underline-offset: 4px; }
+
+/* cartões */
+.dentro { display: contents; }
+.botoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.modos { display: flex; gap: 6px; margin-bottom: 10px; }
+.modos button { font: inherit; font-size: 13px; min-height: 36px; padding: 4px 16px; border-radius: 999px; border: 1.5px solid var(--line); background: none; color: var(--ink-2); cursor: pointer; }
+.modos button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.palco.conversa { padding: 14px; }
+.palco .rolo { height: auto; flex: 1; min-height: 0; }
+.palco .escolhas { flex: none; }
+.ramos { flex-wrap: wrap; }
+.ramos button.opcional { border-style: dashed; }
+.menu-site { display: flex; gap: 12px; padding: 7px 14px; font-size: 11px; font-weight: 600; color: #4B5162; border-bottom: 1px solid #E3E6E0; }
+.paginas-site { display: flex; flex-direction: column; gap: 8px; padding: 0 12px 10px; min-height: 0; overflow: hidden; }
+.bloco-site { display: flex; flex-direction: column; gap: 5px; font-size: 12px; }
+.bloco-site i { height: 7px; border-radius: 4px; background: #DCE0DA; }
+.bloco-site i + i { width: 65%; }
+.bloco-site em { height: 40px; border-radius: 8px; background: var(--suave); }
+.contato-site { align-self: flex-start; background: var(--marca); color: #fff; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 6px 14px; }
+@media (max-width: 860px) { .botoes, .modos { justify-content: center; } .dentro > .botoes { align-self: stretch; } }
+@media (max-width: 560px) { .botoes .btn { width: 100%; } .tela-agenda { height: 300px; } }
+
+/* sites por tipo de negócio */
+.miolo { padding: 10px 12px; font-size: 12px; display: grid; gap: 8px; }
+.miolo i { display: block; height: 6px; border-radius: 3px; background: #DCE0DA; }
+.miolo em { display: block; border-radius: 8px; background: var(--suave); }
+.miolo.m-lista, .miolo.m-produtos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.miolo.m-lista p { display: grid; gap: 5px; align-content: start; }
+.miolo.m-lista em { height: 38px; }
+.miolo.m-produtos p { display: grid; gap: 6px; }
+.miolo.m-produtos em { height: 72px; }
+.miolo.m-cardapio p { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px; padding-block: 6px; border-bottom: 1px dashed #DCE0DA; }
+.miolo.m-galeria { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 42px; }
+.miolo.m-galeria em:first-child { grid-row: span 2; }
+.miolo.m-galeria em:nth-child(even) { background: var(--marca); opacity: .75; }
+.rodape-site { margin-top: auto; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-top: 1px solid #E3E6E0; }
+.rodape-site small { font-size: 11px; color: #6B7280; }
+.rodape-site .contato-site { position: relative; align-self: auto; }
+
+/* as telas do Sua Agenda, com as cores do produto */
+.app-agenda { flex: 1; min-height: 0; display: flex; flex-direction: column; background: #F8F9FB; color: #111827; border-radius: 14px; overflow: hidden; }
+.app-topo { margin: 8px 8px 0; padding: 10px 14px; border-radius: 12px; background: #2D6A4F; color: #fff; line-height: 1.3; }
+.app-topo b { display: block; font-size: 15px; }
+.app-topo small { font-size: 11.5px; opacity: .85; }
+.app-telas { position: relative; flex: 1; min-height: 0; }
+.app-tela { position: absolute; inset: 0; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; background: #F8F9FB; font-size: 12.5px; }
+.seq .app-tela.depois:not(.on) { opacity: 0; }
+.app-rotulo { font-size: 11px; font-weight: 600; color: #6B7280; }
+.app-servico { background: #fff; border-radius: 12px; padding: 9px 12px; box-shadow: 0 2px 8px rgba(17,24,39,.07); line-height: 1.4; }
+.app-servico b, .app-resumo b { display: block; font-size: 13px; }
+.app-servico small { color: #2D6A4F; font-weight: 600; font-size: 11.5px; }
+.app-calendario { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; text-align: center; background: #fff; border-radius: 12px; border: 1px solid #E5E7EB; padding: 7px; }
+.app-calendario b { grid-column: 1 / -1; font-size: 12px; }
+.app-calendario small { color: #9CA3AF; font-size: 10.5px; }
+.app-calendario span { width: 28px; height: 28px; margin-inline: auto; border-radius: 50%; display: grid; place-items: center; }
+.app-horas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+.app-horas span { text-align: center; border: 1px solid #E5E7EB; background: #fff; border-radius: 999px; padding: 4px; }
+.app-botao { display: block; text-align: center; background: #2D6A4F; color: #fff; border-radius: 10px; padding: 8px; font-weight: 600; margin-top: auto; }
+.app-botao.claro { background: #fff; color: #111827; border: 1.5px solid #E9EDE9; margin-top: 0; }
+.app-resumo { background: #D8F3DC; border-radius: 12px; padding: 9px 12px; line-height: 1.4; color: #1B4332; margin-bottom: 4px; }
+.app-resumo small { font-size: 11.5px; }
+.app-campo { background: #EEF0F3; border-radius: 10px; padding: 8px 12px; min-height: 35px; }
+.digita { display: inline-block; }
+.seq .digita:not(.on) { clip-path: inset(0 100% 0 0); }
+.digita.on { clip-path: inset(0 0 0 0); transition: clip-path .8s steps(14); }
+.app-tela.fim { align-items: center; text-align: center; justify-content: center; }
+.app-tela.fim i { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: #D8F3DC; color: #1B4332; font-style: normal; }
+.app-tela.fim b { font-size: 15px; }
+.app-tela.fim small { color: #6B7280; }
+.app-tela.fim strong { font-size: 24px; color: #2D6A4F; }
+.app-tela.fim .app-botao { align-self: stretch; margin-top: 0; }
+.app-servico.toque, .app-calendario .toque, .app-horas .toque, .app-botao.toque { position: relative; }
+.app-servico.toque.on { box-shadow: 0 0 0 2px #2D6A4F; }
+.app-calendario .toque.on, .app-horas .toque.on { background: #2D6A4F; border-color: #2D6A4F; color: #fff; }
+/* com o agente ligado, no celular a conversa ocupa o lugar do conteúdo da página */
+@media (max-width: 700px) { .vitrine-site:has(.agente-site) .miolo { display: none; } }
+
+/* topo da versão B: os três caminhos em lista */
+.caminhos { display: flex; flex-direction: column; gap: 10px; min-width: 0; background: var(--mist); border-radius: 28px; padding: 14px; }
+.caminho { background: var(--white); border: 1.5px solid transparent; border-radius: 18px; padding: 4px 16px; display: flex; flex-direction: column; }
+.caminho.aberto { border-color: #4FD1A5; padding-bottom: 14px; }
+.caminho > button { font: inherit; text-align: left; background: none; border: 0; color: var(--ink); cursor: pointer; padding: 8px 0; min-height: 56px; line-height: 1.35; }
+.caminho > button b { display: block; font-size: 19px; letter-spacing: -.02em; }
+.caminho > button span { font-size: 14px; color: var(--ink-2); }
+.ver { align-self: flex-start; font-size: 14px; font-weight: 600; color: #9FE0C6; text-decoration: underline; text-underline-offset: 4px; }
+.previa { height: 232px; margin-block: 8px 12px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.35; }
+
+.pa-servico { display: flex; justify-content: space-between; gap: 8px; background: var(--mist); border-radius: 12px; padding: 10px 14px; }
+.pa-servico span { color: var(--ink-2); white-space: nowrap; }
+.pa-dias, .pa-horas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; text-align: center; }
+.pa-dias span, .pa-horas span { border: 1.5px solid var(--line); border-radius: 999px; padding: 7px 0; }
+.previa .marca.on { background: var(--green); border-color: var(--green); color: #fff; transition: background .3s, border-color .3s; }
+.pa-ok { margin-top: auto; display: flex; align-items: center; gap: 12px; border-radius: 14px; padding: 12px 14px; background: #123B2F; color: #F4F5F2; }
+.pa-ok i { width: 30px; height: 30px; flex: none; border-radius: 50%; display: grid; place-items: center; background: #4FD1A5; color: #06291E; font-style: normal; font-weight: 700; }
+.pa-ok b { display: block; font-size: 14px; }
+.pa-ok span { color: #9FE0C6; }
+
+.previa-site { background: #FAFAF7; color: #14171C; border-radius: 14px; overflow: hidden; gap: 0; }
+.ps-barra { display: flex; align-items: center; gap: 5px; padding: 6px 12px; background: #E7EAE4; font-size: 11.5px; color: #4B5162; }
+.ps-barra i { width: 7px; height: 7px; border-radius: 50%; background: #B9C0B8; }
+.ps-barra span { background: #fff; border-radius: 999px; padding: 1px 12px; margin-left: 4px; flex: 1; }
+.ps-menu { display: flex; gap: 12px; align-items: center; padding: 8px 14px; font-size: 11px; color: #4B5162; border-bottom: 1px solid #E3E6E0; }
+.ps-menu b { font-size: 13px; color: #14171C; margin-right: auto; }
+.ps-capa { background: #14283F; color: #fff; padding: 14px; }
+.ps-capa b { display: block; font-size: 16px; letter-spacing: -.01em; max-width: 280px; }
+.ps-capa em { display: inline-block; margin-top: 8px; font-style: normal; font-size: 11.5px; font-weight: 700; background: #fff; color: #14283F; border-radius: 999px; padding: 4px 12px; }
+.ps-blocos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 10px 14px; font-size: 11.5px; font-weight: 600; }
+.ps-blocos i { display: block; height: 34px; border-radius: 8px; background: #E4E9E2; margin-bottom: 4px; }
+
+.previa-conversa { gap: 6px; }
+.pc-topo { display: flex; align-items: center; gap: 10px; padding-bottom: 8px; margin-bottom: 2px; border-bottom: 1px solid var(--line); }
+.pc-topo i { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #0B0D11; font-style: normal; font-weight: 700; font-size: 18px; position: relative; }
+.pc-topo i::after { content: ""; position: absolute; top: 5px; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: #2BFF88; }
+.pc-topo p { line-height: 1.2; }
+.pc-topo b { display: block; }
+.pc-topo span { font-size: 11.5px; color: #2BFF88; }
+.previa-conversa .dele, .previa-conversa .meu { max-width: 86%; padding: 6px 12px; border-radius: 14px; }
+.previa-conversa .dele { align-self: flex-start; background: var(--mist); }
+.previa-conversa .meu { align-self: flex-end; background: #124B3C; color: #fff; }
+

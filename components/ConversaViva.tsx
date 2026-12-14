@@ -1,20 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { calmo } from "@/components/animacao";
 
-const HORARIOS = [
-  { dia: "Quinta", horas: ["14h", "16h"] },
-  { dia: "Sexta", horas: ["10h", "15h"] },
-];
-
-/** Conversa de exemplo no topo: acontece sozinha, e o visitante pode responder no lugar do cliente. */
-export default function ConversaViva() {
+/** Conversa de exemplo do agente: acontece sozinha, e o visitante pode responder no lugar do cliente. */
+export default function ConversaViva({ ativa }: { ativa: boolean }) {
   const rolo = useRef<HTMLDivElement>(null);
   const escolhas = useRef<HTMLDivElement>(null);
   const estado = useRef<HTMLSpanElement>(null);
   const recomecar = useRef<() => void>(() => {});
-  const [marcado, setMarcado] = useState<string | null>(null);
 
   useEffect(() => {
     const lista = rolo.current!;
@@ -86,20 +80,17 @@ export default function ConversaViva() {
       timers = [];
       lista.replaceChildren();
       opcoesEl.replaceChildren();
-      setMarcado(null);
       depois(600, () => {
         balao("cliente", "Oi, boa tarde! Consegue me encaixar na quinta? 🙏");
-        agente("Boa tarde! Aqui é o Agente Practiq. Consigo sim: quinta tenho 14h ou 16h. Qual fica melhor pra você?", () =>
+        agente("Boa tarde! Aqui é o Practiq. Consigo sim: quinta tenho 14h ou 16h. Qual fica melhor pra você?", () =>
           escolher(["16h, saio do trabalho 15h30", "14h é perfeito"], (r) => {
             const h = r.startsWith("14") ? "14h" : "16h";
-            setMarcado(`Quinta ${h}`);
             agente(`Marcado, quinta às ${h}. Na quarta eu te mando um lembrete, pra não correr o risco de esquecer 😉`, () =>
               escolher(["Ai, surgiu uma reunião 😕 dá pra ser sexta?", "Fechado, obrigada!"], (r2) => {
                 if (r2.startsWith("Fechado")) return agente("Eu que agradeço. Até quinta! 👋", fim);
                 agente("Sem problema, acontece. Na sexta tenho 10h ou 15h.", () =>
                   escolher(["15h me salva!", "Pode ser 10h"], (r3) => {
                     const n = r3.startsWith("15") ? "15h" : "10h";
-                    setMarcado(`Sexta ${n}`);
                     agente(`Prontinho: sexta às ${n}. A quinta eu já liberei pra outra pessoa. Até lá!`, fim);
                   })
                 );
@@ -115,6 +106,7 @@ export default function ConversaViva() {
       conversa();
     };
     // no celular a conversa fica abaixo da dobra: só começa quando aparece na tela
+    if (!ativa) return;
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io.disconnect();
@@ -125,41 +117,22 @@ export default function ConversaViva() {
       io.disconnect();
       vez++;
       timers.forEach(clearTimeout);
-      lista.replaceChildren();
       opcoesEl.replaceChildren();
     };
-  }, []);
+  }, [ativa]);
 
   return (
-    <div className="demo" id="vivo">
-      <div className="painel conversa">
-        <div className="contato">
-          <i className="avatar-marca" aria-hidden="true"><em className="pingo">ı</em></i>
-          <div>
-            <b>Agente Practiq</b>
-            <span ref={estado}>online agora</span>
-          </div>
-          <button type="button" onClick={() => recomecar.current()}>Recomeçar</button>
+    <div className="palco noite conversa">
+      <div className="contato">
+        <i className="avatar-marca" aria-hidden="true"><em className="pingo">ı</em></i>
+        <div>
+          <b>Practiq</b>
+          <span ref={estado}>online agora</span>
         </div>
-        <div className="rolo" ref={rolo} aria-live="polite" />
-        <div className="escolhas" ref={escolhas} />
+        <button type="button" onClick={() => recomecar.current()}>Recomeçar</button>
       </div>
-      <div className="painel agenda" role="group" aria-label="Agenda de exemplo">
-        <div className="painel-titulo">Sua agenda</div>
-        {HORARIOS.map(({ dia, horas }) => (
-          <div key={dia}>
-            <p className="dia">{dia}</p>
-            {horas.map((h) => {
-              const on = marcado === `${dia} ${h}`;
-              return (
-                <div key={h} className={on ? "slot marcado" : "slot"}>
-                  <b>{h}</b> <span>{on ? "agendado" : "livre"}</span>
-                </div>
-              );
-            })}
-          </div>
-        ))}
-      </div>
+      <div className="rolo" ref={rolo} aria-live="polite" />
+      <div className="escolhas" ref={escolhas} />
     </div>
   );
 }

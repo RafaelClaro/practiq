@@ -3,10 +3,11 @@ export const site = {
   whatsapp: "5511976287171",
   linkedin: null as string | null,
   photo: "/rafael-claro.jpg" as string | null,
+  demoAgenda: "https://suaagenda.agendaweb.digital/",
   offers: {
-    lembrete: { price: null as string | null, deadline: null as string | null },
-    agente:   { price: null as string | null, deadline: null as string | null },
-    combo:    { price: null as string | null, deadline: null as string | null },
+    agenda: { price: null as string | null, deadline: null as string | null },
+    site:   { price: null as string | null, deadline: null as string | null },
+    agente: { price: null as string | null, deadline: null as string | null },
   },
   cases: [] as { business: string; before: string; after: string; period: string }[],
 };
