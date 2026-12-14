@@ -196,7 +196,7 @@ export default function Home() {
               <Cta origem="final" mensagem="Olá, Rafael! Quero entender o que vale automatizar primeiro no meu negócio.">Falar no WhatsApp</Cta>
             </div>
             <dl className="info">
-              <div><dt>WhatsApp</dt><dd><Cta origem="numero" className="" icone={false} mensagem="Olá, Rafael! Vi o site da Practiq e quero conversar.">(11) 97628-7171</Cta></dd></div>
+              <div><dt>Contato</dt><dd><Cta origem="numero" className="" icone={false} mensagem="Olá, Rafael! Vi o site da Practiq e quero conversar.">(11) 97628-7171</Cta></dd></div>
               <div><dt>Onde atendemos</dt><dd>Todo o Brasil, por WhatsApp ou vídeo</dd></div>
               <div><dt>Primeiro passo</dt><dd>Conversa de 30 minutos, sem compromisso</dd></div>
             </dl>
