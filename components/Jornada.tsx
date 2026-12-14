@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { calmo } from "@/components/animacao";
 
 const etapas = [
   { quando: "Hoje mesmo", titulo: "Conversa de 30 minutos", texto: "Você conta como a agenda funciona hoje, por WhatsApp ou vídeo." },
@@ -42,7 +41,7 @@ export default function Jornada({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (!visivel || manual || passo === 2 || calmo()) return;
+    if (!visivel || manual || passo === 2) return;
     const t = window.setTimeout(() => setPasso(passo + 1), 3800);
     return () => clearTimeout(t);
   }, [passo, manual, visivel]);

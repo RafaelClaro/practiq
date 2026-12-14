@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { calmo, tocar } from "@/components/animacao";
+import { tocar } from "@/components/animacao";
 import IconeWhatsApp from "@/components/IconeWhatsApp";
 import { site, waLink } from "@/content/site";
 
@@ -127,12 +127,10 @@ export default function Vitrine() {
     const cartao = cartoes.current[2];
     if (atual !== 2 || !cartao) return;
     const parar = tocar(cartao);
-    const giro = calmo()
-      ? 0
-      : window.setInterval(() => {
-          if (ramoManual.current) tocar(cartao);
-          else setRamo((r) => ordem[(ordem.indexOf(r) + 1) % ordem.length]);
-        }, 11500);
+    const giro = window.setInterval(() => {
+      if (ramoManual.current) tocar(cartao);
+      else setRamo((r) => ordem[(ordem.indexOf(r) + 1) % ordem.length]);
+    }, 11500);
     return () => {
       parar();
       clearInterval(giro);

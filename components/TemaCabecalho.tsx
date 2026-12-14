@@ -1,12 +1,11 @@
 "use client";
 
 import { useEffect } from "react";
-import { calmo } from "@/components/animacao";
 
 /** O cabeçalho fica escuro quando a seção embaixo dele é escura. */
 export default function TemaCabecalho() {
   useEffect(() => {
-    if (!calmo()) document.body.classList.add("seq");
+    document.body.classList.add("seq");
     const header = document.querySelector<HTMLElement>(".header");
     const tema = () => {
       if (!header) return;

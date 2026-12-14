@@ -204,7 +204,6 @@ details p { padding-bottom: 24px; color: var(--ink-2); max-width: 600px; }
   .slot { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; padding-block: 6px; line-height: 1.3; }
   .divisao { grid-template-columns: minmax(0, 1fr); }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 
 .btn--light { background: var(--green); color: #fff; }
 .btn--light:hover { background: #095C48; }
@@ -240,7 +239,6 @@ details p { padding-bottom: 24px; color: var(--ink-2); max-width: 600px; }
 .status { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #9FE0C6; }
 .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #4FD1A5; animation: pulso 1.6s infinite; }
 @keyframes pulso { 50% { opacity: .25; } }
-@media (prefers-reduced-motion: reduce) { .status::before { animation: none; } }
 
 .vitrine { overflow: hidden; }
 .controles { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
@@ -422,3 +420,33 @@ details p { padding-bottom: 24px; color: var(--ink-2); max-width: 600px; }
 .toque.on::after { animation: toque .8s ease-out; }
 @keyframes toque { 0% { opacity: 1; transform: scale(1.6); } 45% { opacity: 1; transform: scale(.8); } 100% { opacity: 0; transform: scale(1.5); } }
 @media (prefers-reduced-motion: reduce) { .toque.on::after { animation: none; } }
+
+/* o pingo do "i" pisca como um indicador de online */
+.pingo::after { animation: online 1.8s ease-out infinite; }
+@keyframes online {
+  0% { box-shadow: 0 0 0 0 var(--pingo); }
+  50% { opacity: .45; }
+  70% { box-shadow: 0 0 0 .13em transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+/* celular: foto, títulos e chamadas centralizados */
+@media (max-width: 860px) {
+  .hero .wrap > div:first-child, .head, .faq-sec .wrap > div:first-child, .quem .wrap, .final .wrap, .footer .wrap { text-align: center; }
+  .head h2, .head p, .hero h1, .hero .lead, .final h2, .final-texto { margin-inline: auto; }
+  .hero .acoes, .hero .garantias, .final .acoes, .controles, .abas { justify-content: center; }
+  .quem .wrap, .footer .wrap { justify-content: center; justify-items: center; }
+  .footer .wrap { flex-direction: column; align-items: center; }
+  blockquote { margin-inline: auto; }
+}
+
+/* "Reduzir movimento": nada desliza nem gira, mas a conversa e as cenas seguem acontecendo com fade */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-property: opacity, background-color, color, border-color, clip-path !important; }
+  .seq [data-t].some:not(.on) { transform: none; }
+  .rolo .msg, .etapa.ativa { animation-name: aparece; }
+  .digitando i, .pingo::after, .status::before { animation-name: piscar; }
+}
+@keyframes aparece { from { opacity: 0; } }
+@keyframes piscar { 50% { opacity: .3; } }

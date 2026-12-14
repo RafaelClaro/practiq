@@ -26,7 +26,7 @@ export default function ConversaViva() {
 
     const depois = (ms: number, fn: () => void) => {
       const v = vez;
-      timers.push(window.setTimeout(() => v === vez && fn(), calmo() ? 0 : ms));
+      timers.push(window.setTimeout(() => v === vez && fn(), ms));
     };
     const balao = (de: "cliente" | "agente", texto: string) => {
       const d = document.createElement("div");
@@ -74,12 +74,11 @@ export default function ConversaViva() {
         return b;
       });
       opcoesEl.replaceChildren(dica, ...botoes);
-      if (calmo()) vai(opcoes[0]);
-      else depois(mexeu ? 9000 : 3200, () => vai(opcoes[0]));
+      depois(mexeu ? 6000 : 3200, () => vai(opcoes[0]));
     };
 
     const fim = () => {
-      if (!mexeu && !calmo()) depois(7000, conversa);
+      if (!mexeu) depois(7000, conversa);
     };
     function conversa() {
       vez++;
@@ -112,11 +111,18 @@ export default function ConversaViva() {
     }
 
     recomecar.current = () => {
-      mexeu = true;
+      mexeu = false;
       conversa();
     };
-    conversa();
+    // no celular a conversa fica abaixo da dobra: só começa quando aparece na tela
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      conversa();
+    }, { threshold: 0.3 });
+    io.observe(lista);
     return () => {
+      io.disconnect();
       vez++;
       timers.forEach(clearTimeout);
       lista.replaceChildren();
