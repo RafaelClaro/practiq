@@ -600,3 +600,7 @@ details p { padding-bottom: 24px; color: var(--ink-2); max-width: 600px; }
 .cena .auto { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(127,140,130,.35); font-size: 15px; color: var(--green); }
 .noite .cena .auto { color: #9FE0C6; }
 .cena .auto b { font-weight: 700; }
+
+/* título dos serviços centralizado */
+.vitrine .head { text-align: center; margin-inline: auto; }
+.vitrine .head h2 { margin-inline: auto; }
