@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practiq: comparar cores</title>
+<style>
+body { margin: 0; height: 100vh; display: flex; flex-direction: column; font-family: system-ui, sans-serif; background: #DCE0DA; }
+nav { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px; background: #fff; }
+button { font: inherit; padding: 10px 16px; border-radius: 999px; border: 1px solid #8A9088; background: #fff; cursor: pointer; }
+button[aria-pressed="true"] { background: #14171C; color: #fff; border-color: #14171C; }
+iframe { flex: 1; border: 0; width: 100%; }
+</style></head><body>
+<nav>
+<button data-v="practiq-nova-versao" aria-pressed="true">Atual (verde)</button>
+<button data-v="versao-a-grafite" aria-pressed="false">A: grafite</button>
+<button data-v="versao-b-claro" aria-pressed="false">B: clara</button>
+<button data-v="versao-c-topo-escuro" aria-pressed="false">C: topo escuro</button>
+</nav>
+<iframe id="tela" src="practiq-nova-versao.html" title="Prévia da versão escolhida"></iframe>
+<script>
+document.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+  document.getElementById('tela').src = b.dataset.v + '.html';
+}));
+</script></body></html>

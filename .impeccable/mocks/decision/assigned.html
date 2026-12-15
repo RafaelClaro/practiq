@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  width: 1440px;
+  height: 900px;
+  background: #F2C018;
+  font-family: 'Work Sans', sans-serif;
+  overflow: hidden;
+  color: #0F0D0A;
+}
+
+/* Nav — faixa horizontal preta, não pill */
+nav {
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 72px;
+  background: #0F0D0A;
+}
+
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px;
+  letter-spacing: 2px;
+  color: #F2C018;
+}
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(242,192,24,.7);
+  letter-spacing: .3px;
+}
+
+.nav-cta {
+  background: #C41E1E;
+  color: #F2C018;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 22px;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+}
+
+/* Hero — grid de 2 colunas */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  height: 842px;
+  padding: 0 72px;
+  gap: 64px;
+  align-items: center;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Linha de acento vermelha — não é eyebrow, é ornamento gráfico tipográfico */
+.rule {
+  width: 72px;
+  height: 6px;
+  background: #C41E1E;
+  margin-bottom: 24px;
+}
+
+h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 112px;
+  line-height: .9;
+  letter-spacing: 1px;
+  color: #0F0D0A;
+  margin-bottom: 28px;
+  max-width: 680px;
+}
+
+.hero-sub {
+  font-size: 19px;
+  line-height: 1.65;
+  color: rgba(15,13,10,.75);
+  max-width: 520px;
+  font-weight: 400;
+  margin-bottom: 40px;
+}
+
+.ctas {
+  display: flex;
+  gap: 12px;
+}
+
+.cta-main {
+  background: #0F0D0A;
+  color: #F2C018;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 16px 32px;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+}
+
+.cta-sec {
+  background: transparent;
+  color: #0F0D0A;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 16px 32px;
+  border: 3px solid #0F0D0A;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+}
+
+/* Marca xilográfica SVG */
+.hero-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">PRACTIQ.</div>
+  <div class="nav-links">
+    <span>O problema</span>
+    <span>Serviços</span>
+    <span>Como funciona</span>
+  </div>
+  <div class="nav-cta">Começar agora</div>
+</nav>
+
+<div class="hero">
+  <div class="hero-copy">
+    <div class="rule"></div>
+    <h1>PRESENÇA DIGITAL E AUTOMAÇÃO PRA SEU NEGÓCIO RODAR MELHOR.</h1>
+    <p class="hero-sub">Construo o site que ainda falta e automatizo o que trava seu processo. Tudo sob medida, sem enrolação.</p>
+    <div class="ctas">
+      <div class="cta-main">Quero automatizar</div>
+      <div class="cta-sec">Quero um site</div>
+    </div>
+  </div>
+
+  <!-- Marca xilográfica — estilo gravura em madeira nordestina -->
+  <div class="hero-mark">
+    <svg width="380" height="380" viewBox="0 0 380 380" xmlns="http://www.w3.org/2000/svg">
+      <!-- Borda externa espessa — moldura do folheto -->
+      <rect x="8" y="8" width="364" height="364" fill="none" stroke="#0F0D0A" stroke-width="12"/>
+      <rect x="20" y="20" width="340" height="340" fill="none" stroke="#0F0D0A" stroke-width="2"/>
+
+      <!-- Diamante central — forma geométrica xilográfica -->
+      <polygon points="190,48 340,190 190,332 40,190" fill="#0F0D0A"/>
+
+      <!-- Símbolo interior — relâmpago / automação -->
+      <polygon points="210,90 163,190 196,190 162,292 228,182 193,182 228,90" fill="#F2C018"/>
+
+      <!-- Cantos marcados em vermelho — registro de impressão -->
+      <rect x="8" y="8" width="44" height="44" fill="#C41E1E"/>
+      <rect x="328" y="8" width="44" height="44" fill="#C41E1E"/>
+      <rect x="8" y="328" width="44" height="44" fill="#C41E1E"/>
+      <rect x="328" y="328" width="44" height="44" fill="#C41E1E"/>
+
+      <!-- Cantos secundários amarelos -->
+      <rect x="18" y="18" width="24" height="24" fill="#F2C018"/>
+      <rect x="338" y="18" width="24" height="24" fill="#F2C018"/>
+      <rect x="18" y="338" width="24" height="24" fill="#F2C018"/>
+      <rect x="338" y="338" width="24" height="24" fill="#F2C018"/>
+
+      <!-- Linhas de registro horizontal e vertical -->
+      <line x1="8" y1="190" x2="30" y2="190" stroke="#C41E1E" stroke-width="3"/>
+      <line x1="350" y1="190" x2="372" y2="190" stroke="#C41E1E" stroke-width="3"/>
+      <line x1="190" y1="8" x2="190" y2="30" stroke="#C41E1E" stroke-width="3"/>
+      <line x1="190" y1="350" x2="190" y2="372" stroke="#C41E1E" stroke-width="3"/>
+    </svg>
+  </div>
+</div>
+
+</body>
+</html>
