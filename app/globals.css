@@ -589,3 +589,14 @@ details p { padding-bottom: 24px; color: var(--ink-2); max-width: 600px; }
 .zap:focus-visible { outline: 3px solid #0B6E56; outline-offset: 3px; }
 .zap svg { width: 32px; height: 32px; fill: currentColor; }
 .footer { padding-bottom: 96px; }
+
+/* foco no agente de IA */
+.caminho.agente > button b { font-size: 22px; }
+.caminho.agente .previa { height: 262px; }
+.pc-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+.pc-chips span { font-size: 12px; font-weight: 600; padding: 4px 11px; border-radius: 999px; background: #123B2F; color: #9FE0C6; }
+.cartao[data-id="agente"] { width: min(640px, 100%); }
+.cartao[data-id="agente"] h3 { font-size: 32px; }
+.cena .auto { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(127,140,130,.35); font-size: 15px; color: var(--green); }
+.noite .cena .auto { color: #9FE0C6; }
+.cena .auto b { font-weight: 700; }

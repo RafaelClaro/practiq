@@ -9,9 +9,9 @@ import IconeWhatsApp from "@/components/IconeWhatsApp";
 import { site, waLink } from "@/content/site";
 
 const servicos = [
-  { id: "agenda", cta: "oferta_agenda", slug: "agenda-online", aba: "Agenda", dor: "“Marcar horário comigo dá trabalho”", nome: "Agenda Practiq", texto: "Um link pro seu Instagram: o cliente escolhe serviço, dia e horário sozinho. Não precisa de WhatsApp nem de IA.", botao: "Quero a minha agenda", mensagem: "Olá, Rafael! Quero a Agenda Practiq para o meu negócio.", fluxo: [["Escolhe o serviço", 1100], ["Dia e horário", 2800], ["Informa o contato", 5600], ["Confirmado", 8200]] },
+  { id: "agente", cta: "oferta_agente", slug: "agente-de-ia", aba: "Agente de IA", dor: "“Não dou conta de responder”", nome: "Agente de IA para atendimento e automação", texto: "Atende seus clientes, agenda, lembra e automatiza outras tarefas do seu dia, no WhatsApp ou em outros canais, chamando você quando precisa de gente.", botao: "Pedir proposta do agente", mensagem: "Olá, Rafael! Quero uma proposta de agente de IA e automação para o meu negócio.", fluxo: [["Atende", 0], ["Agenda", 0], ["Lembra", 0], ["Outras automações", 0]] },
   { id: "site", cta: "oferta_site", slug: "site-completo", aba: "Site", dor: "“Não me encontram”", nome: "Site completo", texto: "Site institucional sob medida, com seus serviços, sua história, onde fica e como falar com você. Agente de IA, se quiser.", botao: "Pedir proposta de site", mensagem: "Olá, Rafael! Quero uma proposta de site completo.", fluxo: [["Digita o endereço", 400], ["Conhece você", 2700], ["Vê o que oferece", 3300], ["Entra em contato", 6200]] },
-  { id: "agente", cta: "oferta_agente", slug: "agente-de-ia", aba: "Agente de IA", dor: "“Não dou conta de responder”", nome: "Agente de IA para atendimento e automação", texto: "No WhatsApp: atende, agenda, lembra e automatiza outras tarefas do seu dia, chamando você quando precisa de gente.", botao: "Pedir proposta do agente", mensagem: "Olá, Rafael! Quero uma proposta do agente de IA no WhatsApp.", fluxo: [["Atende", 0], ["Agenda", 0], ["Lembra", 0], ["Outras automações", 0]] },
+  { id: "agenda", cta: "oferta_agenda", slug: "agenda-online", aba: "Agenda", dor: "“Marcar horário comigo dá trabalho”", nome: "Agenda Practiq", texto: "Um link pro seu Instagram: o cliente escolhe serviço, dia e horário sozinho. Não precisa de WhatsApp nem de IA.", botao: "Quero a minha agenda", mensagem: "Olá, Rafael! Quero a Agenda Practiq para o meu negócio.", fluxo: [["Escolhe o serviço", 1100], ["Dia e horário", 2800], ["Informa o contato", 5600], ["Confirmado", 8200]] },
 ] as const;
 
 const lembretes = [
@@ -73,7 +73,7 @@ export default function Vitrine() {
     const ativo = cartoes.current[atual];
     // o site tem o próprio relógio, abaixo
     if (!ativo || atual === 1) return;
-    return tocar(ativo, atual === 0 ? 11500 : 7800);
+    return tocar(ativo, servicos[atual].id === "agenda" ? 11500 : 7800);
   }, [atual, modo]);
 
   useEffect(() => {
@@ -125,6 +125,7 @@ export default function Vitrine() {
             <article
               key={s.id}
               id={s.slug}
+              data-id={s.id}
               className="cartao"
               data-pos={pos}
               aria-label={s.nome}

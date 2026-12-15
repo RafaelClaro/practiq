@@ -10,26 +10,22 @@ import Vitrine from "@/components/Vitrine";
 import { site, waLink } from "@/content/site";
 
 const cenas = [
-  { hora: "10h12", titulo: "“Tem horário hoje?”", texto: "Você está no meio de um atendimento. Responde 40 minutos depois. A pessoa já marcou em outro lugar." },
-  { hora: "15h00", titulo: "O cliente não apareceu", texto: "Ninguém avisou. A hora estava reservada, você recusou outra pessoa e agora não dá para vender de novo." },
-  { hora: "22h47", titulo: "Você ainda respondendo", texto: "Preço, endereço, horário. As mesmas perguntas, no tempo que era para ser seu." },
+  { hora: "10h12", titulo: "“Tem horário hoje?”", texto: "Você está no meio de um atendimento. Responde 40 minutos depois. A pessoa já marcou em outro lugar.", auto: "O agente responde na hora, mostra os horários livres e marca por você." },
+  { hora: "15h00", titulo: "O cliente não apareceu", texto: "Ninguém avisou. A hora estava reservada, você recusou outra pessoa e agora não dá para vender de novo.", auto: "A automação lembra o cliente na véspera. Se ele remarca, o horário volta a ficar livre." },
+  { hora: "22h47", titulo: "Você ainda respondendo", texto: "Preço, endereço, horário. As mesmas perguntas, no tempo que era para ser seu.", auto: "O agente responde o que se repete, a qualquer hora, e só chama você quando precisa." },
 ];
 
 const divisao = [
-  { titulo: "A tecnologia faz", itens: ["Recebe agendamento a qualquer hora", "Mostra só os horários livres", "Apresenta o seu negócio", "Responde o que se repete, com o agente"] },
+  { titulo: "A tecnologia faz", itens: ["Responde o que se repete, com o agente", "Lembra o cliente do horário", "Recebe agendamento a qualquer hora", "Apresenta o seu negócio"] },
   { titulo: "Você decide", itens: ["Serviços, preços e horários", "Como seu negócio aparece", "Bloqueios, encaixes e exceções", "O tom das mensagens"] },
 ];
 
 const duvidas = [
-  { p: "Preciso de WhatsApp ou IA para usar a agenda?", r: "Não. É um link que você coloca no Instagram ou envia para o cliente, e ele escolhe serviço, dia e horário." },
-  { p: "Posso começar só pela agenda?", r: "Pode. O site e o agente de IA podem vir depois, se fizerem sentido." },
-  { p: "O site precisa ter agente de IA?", r: "Não. O site é completo sem ele; o agente é um opcional." },
+  { p: "O que o agente de IA pode automatizar?", r: "Atendimento, agendamento e lembretes, no WhatsApp ou em outros canais, além de outras tarefas repetitivas do seu dia. Na conversa a gente define o que vale automatizar primeiro." },
   { p: "Meu cliente vai sentir que está falando com um robô?", r: "Ele deve saber que é um atendimento automático. O que dá para cuidar é o tom, as respostas curtas e a saída fácil para falar com você." },
-  { p: "E quando o sistema não souber responder?", r: "Ele não inventa: passa a conversa para você." },
-  { p: "Quanto custa?", r: "Depende do serviço. Você recebe escopo, prazo e valor antes de começar." },
-  { p: "Quanto tempo leva?", r: "O prazo varia por tipo de serviço e vem definido na proposta." },
-  { p: "Posso testar antes?", r: "A agenda você testa agora, pelo link de demonstração. Site e agente só entram no ar depois do seu aceite." },
-  { p: "E depois de entregue?", r: "Suporte e manutenção seguem o plano combinado na proposta." },
+  { p: "E quando o agente não souber responder?", r: "Ele não inventa: passa a conversa para você." },
+  { p: "Posso começar por um serviço só?", r: "Pode. Agente de IA, site e agenda funcionam separados: o site é completo sem agente, e a agenda não precisa de WhatsApp nem de IA. A agenda você testa agora, pelo link de demonstração." },
+  { p: "Quanto custa e quanto tempo leva?", r: "Depende do serviço. Você recebe escopo, prazo e valor antes de começar, e nada entra no ar sem o seu aceite." },
 ];
 
 function Cta({ origem, mensagem, className = "btn btn--green", icone = true, children }: { origem: string; mensagem: string; className?: string; icone?: boolean; children: React.ReactNode }) {
@@ -68,17 +64,11 @@ export default function Home() {
         <section className="hero noite" id="inicio" aria-labelledby="h-hero">
           <div className="wrap">
             <div>
-              <p className="publico">Para salões, clínicas, estúdios e quem vive de hora marcada</p>
-              <h1 id="h-hero">Comece simples. Cresça quando quiser.</h1>
-              <p className="lead">Um link para o cliente marcar, um site completo ou um agente de IA no WhatsApp. A Practiq monta o que o seu negócio precisa agora.</p>
+              <h1 id="h-hero">Agentes de IA e automação para o seu negócio.</h1>
+              <p className="lead">A Practiq cria agentes de IA que atendem seus clientes e automatizam o que se repete, no WhatsApp ou em outros canais. Também faz o seu site completo e a sua agenda online.</p>
               <div className="acoes">
-                <Cta origem="hero" mensagem="Olá, Rafael! Quero saber por onde começar. Meu ramo é: ">Quero saber por onde começar</Cta>
+                <Cta origem="hero" mensagem="Olá, Rafael! Quero saber como um agente de IA pode atender e automatizar o meu negócio. Meu ramo é: ">Quero um agente de IA</Cta>
               </div>
-              <ul className="garantias">
-                <li>30 minutos de conversa, sem compromisso</li>
-                <li>Proposta em até 24h</li>
-                <li>Nada entra no ar sem seu aceite</li>
-              </ul>
             </div>
 
             <TresCaminhos />
@@ -87,7 +77,7 @@ export default function Home() {
 
         <section className="sec vitrine" id="servicos" aria-labelledby="h-serv">
           <div className="wrap">
-            <div className="head"><h2 id="h-serv">Comece pelo que dói mais</h2></div>
+            <div className="head"><h2 id="h-serv">Comece pelo agente. Complete com site e agenda.</h2></div>
             <Vitrine />
             <p className="nota-servicos">
               Não sabe por onde começar?{" "}
@@ -98,13 +88,14 @@ export default function Home() {
 
         <section className="sec noite" aria-labelledby="h-dia">
           <div className="wrap">
-            <div className="head"><h2 id="h-dia">Você não perde o cliente por atender mal. Perde porque estava atendendo.</h2></div>
+            <div className="head"><h2 id="h-dia">Você não perde o cliente por atender mal. Perde porque estava atendendo.</h2><p>A automação assume o que se repete. Você entra só quando importa.</p></div>
             <div className="horas">
               {cenas.map((c) => (
                 <div key={c.hora} className="cena">
                   <time dateTime={c.hora.replace("h", ":")}>{c.hora}</time>
                   <h3>{c.titulo}</h3>
                   <p>{c.texto}</p>
+                  <p className="auto"><b>Com a automação:</b> {c.auto}</p>
                 </div>
               ))}
             </div>
@@ -134,7 +125,7 @@ export default function Home() {
 
         <section className="sec processo noite" id="como-funciona" aria-labelledby="h-como">
           <div className="wrap">
-            <div className="head"><h2 id="h-como">Como funciona</h2><p>A agenda tem o caminho mais curto: você manda serviços e horários e recebe o seu link. Site e agente de IA seguem três passos.</p></div>
+            <div className="head"><h2 id="h-como">Como funciona</h2><p>Agente de IA e site seguem três passos. A agenda tem o caminho mais curto: você manda serviços e horários e recebe o seu link.</p></div>
             <Jornada>
               <Cta origem="processo" mensagem="Olá, Rafael! Quero agendar a conversa de 30 minutos.">Agendar conversa de 30 minutos</Cta>
             </Jornada>
@@ -166,7 +157,7 @@ export default function Home() {
             {site.photo && <Image className="avatar" src={site.photo} width={400} height={400} alt="Foto de Rafael Claro" />}
             <div>
               <h2 id="h-quem">Você fala com quem constrói</h2>
-              <blockquote>“Antes de automatizar, eu quero entender como sua agenda funciona hoje. Automatizar um processo confuso só faz a confusão andar mais rápido.”</blockquote>
+              <blockquote>“Antes de automatizar, eu quero entender como o seu atendimento funciona hoje. Automatizar um processo confuso só faz a confusão andar mais rápido.”</blockquote>
               <p className="assina">Rafael Claro</p>
               <p className="bio">Mais de 10 anos em tecnologia, com foco em produtos digitais e liderança técnica.</p>
               {site.linkedin && <a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>}
@@ -178,8 +169,8 @@ export default function Home() {
           <div className="wrap">
             <div><h2 id="h-duvidas">Dúvidas comuns</h2></div>
             <div>
-              {duvidas.map((d, i) => (
-                <details key={d.p} open={i === 0}>
+              {duvidas.map((d) => (
+                <details key={d.p}>
                   <summary>{d.p}</summary>
                   <p>{d.r}</p>
                 </details>

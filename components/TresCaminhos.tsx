@@ -3,16 +3,16 @@
 import { useEffect, useRef, useState } from "react";
 import { tocar } from "@/components/animacao";
 
-const DURACAO = 6000;
 
+// o agente de IA é o foco: abre primeiro e fica mais tempo na tela
 const caminhos = [
-  { slug: "agenda-online", nome: "Agenda Practiq", resumo: "Um link para o cliente marcar sozinho" },
-  { slug: "site-completo", nome: "Site completo", resumo: "Seu negócio inteiro na internet" },
-  { slug: "agente-de-ia", nome: "Agente de IA", resumo: "Atendimento e automação no WhatsApp" },
+  { id: "agente", slug: "agente-de-ia", nome: "Agente de IA e automação", resumo: "Atende seus clientes e automatiza o que se repete", dur: 10000 },
+  { id: "site", slug: "site-completo", nome: "Site completo", resumo: "Seu negócio inteiro na internet", dur: 5500 },
+  { id: "agenda", slug: "agenda-online", nome: "Agenda Practiq", resumo: "Um link para o cliente marcar sozinho", dur: 5500 },
 ];
 
-function Previa({ i }: { i: number }) {
-  if (i === 0)
+function Previa({ id }: { id: string }) {
+  if (id === "agenda")
     return (
       <div className="previa previa-agenda" aria-hidden="true">
         <div className="pa-servico"><b>Atendimento presencial</b><span>60 min</span></div>
@@ -25,7 +25,7 @@ function Previa({ i }: { i: number }) {
         <div className="pa-ok some" data-t="2700"><i>✓</i><p><b>Agendado para Maria</b><span>Terça, 15, às 14:00</span></p></div>
       </div>
     );
-  if (i === 1)
+  if (id === "site")
     return (
       <div className="previa previa-site" aria-hidden="true">
         <div className="ps-barra"><i /><i /><i /><span>www.seusite.com.br</span></div>
@@ -41,6 +41,7 @@ function Previa({ i }: { i: number }) {
       <p className="meu some" data-t="1300">Tenho às 10h ou 16h. Qual prefere?</p>
       <p className="dele some" data-t="2500">16h!</p>
       <p className="meu some" data-t="3500">Marcado ✓ Te lembro na véspera.</p>
+      <div className="pc-chips some" data-t="4800"><span>Atende</span><span>Agenda</span><span>Lembra</span><span>Automatiza</span></div>
     </div>
   );
 }
@@ -53,8 +54,8 @@ export default function TresCaminhos() {
 
   useEffect(() => {
     const aberto = raiz.current!.querySelector<HTMLElement>(".caminho.aberto")!;
-    const parar = tocar(aberto, manual ? DURACAO + 1000 : undefined);
-    const t = manual ? 0 : window.setTimeout(() => setAtivo((ativo + 1) % caminhos.length), DURACAO);
+    const parar = tocar(aberto, manual ? caminhos[ativo].dur + 1000 : undefined);
+    const t = manual ? 0 : window.setTimeout(() => setAtivo((ativo + 1) % caminhos.length), caminhos[ativo].dur);
     return () => {
       parar();
       clearTimeout(t);
@@ -64,14 +65,14 @@ export default function TresCaminhos() {
   return (
     <div className="caminhos" ref={raiz}>
       {caminhos.map((c, i) => (
-        <div key={c.slug} className={i === ativo ? "caminho aberto" : "caminho"}>
+        <div key={c.slug} className={(i === ativo ? "caminho aberto " : "caminho ") + c.id}>
           <button type="button" aria-expanded={i === ativo} onClick={() => { setManual(true); setAtivo(i); }}>
             <b>{c.nome}</b>
             <span>{c.resumo}</span>
           </button>
           {i === ativo && (
             <>
-              <Previa i={i} />
+              <Previa id={c.id} />
               <a className="ver" href={`#${c.slug}`}>Ver como funciona</a>
             </>
           )}

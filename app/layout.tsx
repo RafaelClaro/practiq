@@ -14,15 +14,15 @@ const dmSans = DM_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
-  title: "Practiq · Agenda online, sites e agentes de IA",
+  title: "Practiq · Agentes de IA, automação, sites e agenda online",
   description:
-    "Link de agendamento para o Instagram, sites completos e agentes de IA no WhatsApp para negócios com hora marcada.",
+    "Agentes de IA que atendem e automatizam tarefas do seu negócio, além de sites completos e agenda online.",
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
   openGraph: {
-    title: "Practiq · Agenda online, sites e agentes de IA",
+    title: "Practiq · Agentes de IA, automação, sites e agenda online",
     description:
-      "Link de agendamento para o Instagram, sites completos e agentes de IA no WhatsApp para negócios com hora marcada.",
+      "Agentes de IA que atendem e automatizam tarefas do seu negócio, além de sites completos e agenda online.",
     url: BASE_URL,
     siteName: "Practiq",
     locale: "pt_BR",
@@ -35,12 +35,12 @@ const jsonLd = {
   "@type": "ProfessionalService",
   name: "Practiq",
   description:
-    "Agenda online, sites institucionais e agentes de IA no WhatsApp para negócios com hora marcada.",
+    "Agentes de IA e automações, sites institucionais completos e agenda online.",
   url: BASE_URL,
   telephone: "+5511976287171",
   priceRange: "$$",
   areaServed: { "@type": "Country", name: "Brazil" },
-  serviceType: ["Online Scheduling", "Website Development", "WhatsApp Automation"],
+  serviceType: ["Online Scheduling", "Website Development", "Business Automation"],
 };
 
 export default function RootLayout({
