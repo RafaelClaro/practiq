@@ -79,10 +79,6 @@ export default function Home() {
           <div className="wrap">
             <div className="head"><h2 id="h-serv">Tecnologia que cresce junto com o seu negócio.</h2></div>
             <Vitrine />
-            <p className="nota-servicos">
-              Não sabe por onde começar?{" "}
-              <Cta origem="outros" className="" icone={false} mensagem="Olá, Rafael! Não sei por onde começar. Hoje meus clientes marcam assim: ">Me conta como seus clientes marcam hoje</Cta>.
-            </p>
           </div>
         </section>
 
@@ -181,8 +177,8 @@ export default function Home() {
 
         <section className="sec final noite" id="contato" aria-labelledby="h-final">
           <div className="wrap">
-            <h2 id="h-final">Amanhã alguém vai perguntar se tem horário.</h2>
-            <p className="final-texto">Quem responde, e em quanto tempo? Em 30 minutos a gente descobre o que vale automatizar primeiro.</p>
+            <h2 id="h-final">Qual rotina do seu negócio ainda depende só de você?</h2>
+            <p className="final-texto">Em 30 minutos a gente descobre o que vale resolver primeiro, com uma solução simples e prática.</p>
             <div className="acoes">
               <Cta origem="final" mensagem="Olá, Rafael! Quero entender o que vale automatizar primeiro no meu negócio.">Falar no WhatsApp</Cta>
             </div>

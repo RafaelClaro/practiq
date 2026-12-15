@@ -604,3 +604,14 @@ details p { padding-bottom: 24px; color: var(--ink-2); max-width: 600px; }
 /* título dos serviços centralizado */
 .vitrine .head { text-align: center; margin-inline: auto; }
 .vitrine .head h2 { margin-inline: auto; }
+
+/* títulos de seção centralizados */
+.head { text-align: center; margin-inline: auto; }
+.head h2, .head p { margin-inline: auto; }
+
+/* abas centralizadas no computador, setas à direita */
+@media (min-width: 861px) {
+  .controles { display: grid; grid-template-columns: 1fr max-content 1fr; }
+  .controles .abas { grid-column: 2; }
+  .controles .setas { grid-column: 3; justify-self: end; }
+}
