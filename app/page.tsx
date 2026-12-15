@@ -77,7 +77,7 @@ export default function Home() {
 
         <section className="sec vitrine" id="servicos" aria-labelledby="h-serv">
           <div className="wrap">
-            <div className="head"><h2 id="h-serv">Comece pelo agente. Complete com site e agenda.</h2></div>
+            <div className="head"><h2 id="h-serv">Escolha o que o seu negócio precisa.</h2></div>
             <Vitrine />
             <p className="nota-servicos">
               Não sabe por onde começar?{" "}
